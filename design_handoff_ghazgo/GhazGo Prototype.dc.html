@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet data-dc-atomics>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#EFEAE1;font-family:system-ui,-apple-system,sans-serif}
+a{color:#B46220}a:hover{color:#8F4C15}
+@keyframes ggPulse{0%{box-shadow:0 0 0 0 rgba(224,122,40,.45)}70%{box-shadow:0 0 0 14px rgba(224,122,40,0)}100%{box-shadow:0 0 0 0 rgba(224,122,40,0)}}
+@keyframes ggDot{0%,100%{opacity:1}50%{opacity:.35}}
+@keyframes ggSpin{0%{transform:rotate(45deg) scale(1)}50%{transform:rotate(45deg) scale(1.15)}100%{transform:rotate(45deg) scale(1)}}
+@keyframes ggUp{from{transform:translateY(30px);opacity:0}to{transform:translateY(0);opacity:1}}
+</style>
+</helmet>
+
+<div style="min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:28px 20px 60px;box-sizing:border-box">
+  <div style="display:flex;flex-direction:column;align-items:center;gap:14px;margin-bottom:24px">
+    <div style="display:flex;align-items:center;gap:10px">
+      <div style="width:28px;height:28px;border-radius:8px;background:#2A5B66;display:flex;align-items:center;justify-content:center">
+        <div style="width:12px;height:12px;background:#E07A28;border-radius:0 50% 50% 50%;transform:rotate(45deg)"></div>
+      </div>
+      <span style="font-family:'Sora',sans-serif;font-weight:700;font-size:16px;color:#23201A">GhazGo — interactive prototype</span>
+    </div>
+    <div style="background:#E3DCCD;border-radius:999px;padding:4px;display:flex;gap:2px">
+      <div onClick="{{ toCustomer }}" style="border-radius:999px;padding:8px 22px;font-size:13px;font-weight:700;cursor:pointer;background:{{ custTabBg }};color:{{ custTabC }};box-shadow:{{ custTabSh }}">Customer app</div>
+      <div onClick="{{ toDealer }}" style="border-radius:999px;padding:8px 22px;font-size:13px;font-weight:700;cursor:pointer;background:{{ dealTabBg }};color:{{ dealTabC }};box-shadow:{{ dealTabSh }}">Dealer app</div>
+    </div>
+    <div style="font-size:12px;color:#8A8375">{{ hintText }}</div>
+  </div>
+
+  <x-import component-from-global-scope="IOSDevice" from="./ios-frame.jsx" dark="{{ isDealer }}" hint-size="402px,874px">
+
+    <!-- ══════════ CUSTOMER: LOGIN ══════════ -->
+    <sc-if value="{{ isLogin }}" hint-placeholder-val="{{ true }}">
+      <div style="height:100%;display:flex;flex-direction:column;padding:110px 26px 40px;box-sizing:border-box;background:linear-gradient(180deg,#F8F4ED 0%,#F0E8DA 100%)">
+        <div style="width:64px;height:64px;border-radius:20px;background:#2A5B66;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 20px rgba(42,91,102,.25)">
+          <div style="width:28px;height:28px;background:#E07A28;border-radius:0 50% 50% 50%;transform:rotate(45deg)"></div>
+        </div>
+        <div style="margin-top:20px;font-family:'Sora',sans-serif;font-weight:800;font-size:36px;color:#23201A;letter-spacing:-.5px">GhazGo</div>
+        <div style="margin-top:8px;font-size:16px;line-height:1.45;color:#544E43">Gas at your door in minutes.<br><span style="color:#8A8375;font-size:14px">الغاز عالباب — بدقائق</span></div>
+        <div style="flex:1"></div>
+        <div style="font-size:13px;font-weight:600;color:#8A8375;margin-bottom:8px;letter-spacing:.02em">PHONE NUMBER</div>
+        <div onClick="{{ fillPhone }}" style="display:flex;align-items:center;gap:12px;background:#FFFFFF;border-radius:16px;padding:16px 18px;box-shadow:0 2px 8px rgba(35,32,26,.06);cursor:pointer">
+          <span style="font-family:'Sora',sans-serif;font-weight:700;font-size:17px;color:#23201A">+962</span>
+          <div style="width:1px;height:22px;background:rgba(0,0,0,.1)"></div>
+          <span style="font-size:17px;color:{{ phoneColor }}">{{ phoneDisplay }}</span>
+        </div>
+        <div onClick="{{ sendCode }}" style="margin-top:14px;background:#E07A28;border-radius:999px;height:54px;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:700;color:#FFF;box-shadow:0 6px 16px rgba(224,122,40,.35);cursor:pointer" style-hover="background:#CF6C1F">Send code</div>
+        <div style="margin-top:14px;font-size:12px;color:#8A8375;text-align:center">Tap the field to autofill, then send the code</div>
+      </div>
+    </sc-if>
+
+    <!-- ══════════ CUSTOMER: OTP ══════════ -->
+    <sc-if value="{{ isOtp }}" hint-placeholder-val="{{ false }}">
+      <div style="height:100%;display:flex;flex-direction:column;padding:110px 26px 40px;box-sizing:border-box;background:linear-gradient(180deg,#F8F4ED 0%,#F0E8DA 100%)">
+        <div style="font-family:'Sora',sans-serif;font-weight:800;font-size:28px;color:#23201A">Enter the code</div>
+        <div style="margin-top:8px;font-size:15px;color:#8A8375">We texted +962 {{ phoneDisplay }} — tap any 4 digits</div>
+        <div style="display:flex;gap:12px;margin-top:28px;justify-content:center">
+          <div style="width:58px;height:66px;background:#FFF;border-radius:14px;box-shadow:0 2px 8px rgba(35,32,26,.06);display:flex;align-items:center;justify-content:center;font-family:'Sora',sans-serif;font-weight:800;font-size:26px;color:#23201A;border:2px solid {{ b1 }}">{{ c1 }}</div>
+          <div style="width:58px;height:66px;background:#FFF;border-radius:14px;box-shadow:0 2px 8px rgba(35,32,26,.06);display:flex;align-items:center;justify-content:center;font-family:'Sora',sans-serif;font-weight:800;font-size:26px;color:#23201A;border:2px solid {{ b2 }}">{{ c2 }}</div>
+          <div style="width:58px;height:66px;background:#FFF;border-radius:14px;box-shadow:0 2px 8px rgba(35,32,26,.06);display:flex;align-items:center;justify-content:center;font-family:'Sora',sans-serif;font-weight:800;font-size:26px;color:#23201A;border:2px solid {{ b3 }}">{{ c3 }}</div>
+          <div style="width:58px;height:66px;background:#FFF;border-radius:14px;box-shadow:0 2px 8px rgba(35,32,26,.06);display:flex;align-items:center;justify-content:center;font-family:'Sora',sans-serif;font-weight:800;font-size:26px;color:#23201A;border:2px solid {{ b4 }}">{{ c4 }}</div>
+        </div>
+        <div style="flex:1"></div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding-bottom:8px">
+          <sc-for list="{{ keypad }}" as="k" hint-placeholder-count="9">
+            <div onClick="{{ k.onTap }}" style="height:58px;border-radius:14px;background:{{ k.bg }};display:flex;align-items:center;justify-content:center;font-family:'Sora',sans-serif;font-weight:600;font-size:22px;color:#23201A;cursor:pointer;box-shadow:0 1px 4px rgba(35,32,26,.06)" style-hover="background:#F1EADF">{{ k.label }}</div>
+          </sc-for>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- ══════════ CUSTOMER: TABS (home / orders / wallet) ══════════ -->
+    <sc-if value="{{ isTabScreen }}" hint-placeholder-val="{{ false }}">
+      <div style="height:100%;display:flex;flex-direction:column;background:#F6F2EB;position:relative">
+
+        <sc-if value="{{ isHome }}" hint-placeholder-val="{{ false }}">
+          <div style="flex:1;display:flex;flex-direction:column;padding:76px 20px 0;box-sizing:border-box;overflow:auto">
+            <div style="font-size:14px;color:#8A8375">Good morning, Rana</div>
+            <div style="display:flex;align-items:center;gap:8px;margin-top:6px">
+              <div style="width:8px;height:8px;border-radius:50%;background:#E07A28"></div>
+              <span style="font-size:18px;font-weight:700;color:#23201A">Home — Abdoun, Amman</span>
+            </div>
+            <div style="margin-top:18px;background:#FFFFFF;border-radius:24px;padding:20px;box-shadow:0 4px 16px rgba(35,32,26,.06);display:flex;gap:18px">
+              <div style="display:flex;flex-direction:column;align-items:center;flex-shrink:0">
+                <div style="width:16px;height:12px;background:#8E8879;border-radius:4px 4px 0 0"></div>
+                <div style="width:38px;height:12px;background:#C9C2B2;border-radius:6px 6px 0 0"></div>
+                <div style="width:74px;height:98px;background:linear-gradient(90deg,#255059 0%,#3A7280 42%,#2A5B66 100%);border-radius:14px 14px 20px 20px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:10px;box-sizing:border-box">
+                  <span style="font-family:'Sora',sans-serif;font-weight:700;font-size:11px;color:rgba(255,255,255,.85)">12.5 kg</span>
+                </div>
+              </div>
+              <div style="flex:1;display:flex;flex-direction:column;gap:5px">
+                <div style="font-size:17px;font-weight:700;color:#23201A">Standard cylinder</div>
+                <div style="font-size:13px;color:#8A8375">Swap &amp; refill · sealed &amp; inspected</div>
+                <div style="font-family:'Sora',sans-serif;font-weight:800;font-size:26px;color:#23201A;margin-top:2px">JD 7.50</div>
+                <div style="display:flex;align-items:center;gap:6px;font-size:12px;color:#2A7A4B">
+                  <div style="width:7px;height:7px;border-radius:50%;background:#2A7A4B;animation:ggDot 2s infinite"></div>
+                  3 dealers online · 25–35 min
+                </div>
+              </div>
+            </div>
+            <div style="margin-top:12px;background:#FFFFFF;border-radius:20px;padding:6px 18px;box-shadow:0 4px 16px rgba(35,32,26,.06);display:flex;flex-direction:column">
+              <div style="display:flex;align-items:center;justify-content:space-between;min-height:52px">
+                <span style="font-size:16px;color:#23201A">Quantity</span>
+                <div style="display:flex;align-items:center;gap:16px">
+                  <div onClick="{{ decQty }}" style="width:34px;height:34px;border-radius:50%;background:#F1EADF;display:flex;align-items:center;justify-content:center;font-size:20px;color:#8A8375;cursor:pointer">−</div>
+                  <span style="font-family:'Sora',sans-serif;font-weight:700;font-size:18px;color:#23201A;min-width:14px;text-align:center">{{ qty }}</span>
+                  <div onClick="{{ incQty }}" style="width:34px;height:34px;border-radius:50%;background:#23201A;display:flex;align-items:center;justify-content:center;font-size:20px;color:#FFF;cursor:pointer">+</div>
+                </div>
+              </div>
+              <div style="height:1px;background:rgba(0,0,0,.07)"></div>
+              <div onClick="{{ toggleUrgent }}" style="display:flex;align-items:center;justify-content:space-between;min-height:52px;cursor:pointer">
+                <div style="display:flex;flex-direction:column">
+                  <span style="font-size:16px;color:#23201A">Urgent delivery</span>
+                  <span style="font-size:12px;color:#8A8375">Jump the queue · +JD 1.00</span>
+                </div>
+                <div style="width:48px;height:29px;border-radius:999px;background:{{ urgentBg }};position:relative;transition:background .2s">
+                  <div style="position:absolute;top:2.5px;left:3px;width:24px;height:24px;border-radius:50%;background:#FFF;box-shadow:0 1px 3px rgba(0,0,0,.2);transform:{{ urgentKnob }};transition:transform .2s"></div>
+                </div>
+              </div>
+            </div>
+            <div onClick="{{ openConfirm }}" style="margin-top:16px;background:#E07A28;border-radius:999px;height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 24px;box-shadow:0 6px 16px rgba(224,122,40,.35);cursor:pointer;flex-shrink:0" style-hover="background:#CF6C1F">
+              <span style="font-size:17px;font-weight:700;color:#FFF">Order now</span>
+              <span style="font-family:'Sora',sans-serif;font-weight:700;font-size:17px;color:#FFF">{{ totalStr }}</span>
+            </div>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ isOrders }}" hint-placeholder-val="{{ false }}">
+          <div style="flex:1;display:flex;flex-direction:column;padding:76px 20px 0;box-sizing:border-box;overflow:auto">
+            <div style="font-size:26px;font-weight:800;font-family:'Sora',sans-serif;color:#23201A">Orders</div>
+            <sc-if value="{{ hasActive }}" hint-placeholder-val="{{ false }}">
+              <div onClick="{{ goTracking }}" style="margin-top:16px;background:#23201A;border-radius:22px;padding:18px 20px;display:flex;align-items:center;gap:14px;box-shadow:0 6px 18px rgba(35,32,26,.25);cursor:pointer">
+                <div style="width:44px;height:44px;border-radius:50%;background:#E07A28;display:flex;align-items:center;justify-content:center;animation:ggPulse 2.2s infinite">
+                  <svg width="20" height="15" viewBox="0 0 22 16"><rect x="1" y="4" width="12" height="9" rx="1.5" fill="#FFF"></rect><path d="M13 7h4l3 3v3h-7z" fill="#FFF"></path></svg>
+                </div>
+                <div style="flex:1;display:flex;flex-direction:column;gap:2px">
+                  <span style="font-size:15px;font-weight:700;color:#FFF">On the way · {{ eta }} min</span>
+                  <span style="font-size:12.5px;color:rgba(255,255,255,.6)">{{ activeSummary }}</span>
+                </div>
+                <span style="font-size:13px;font-weight:700;color:#F2A868">Track</span>
+              </div>
+            </sc-if>
+            <div style="margin-top:22px;font-size:13px;font-weight:600;color:#8A8375;letter-spacing:.02em;padding:0 4px">EARLIER</div>
+            <div style="margin-top:10px;display:flex;flex-direction:column;gap:10px;padding-bottom:20px">
+              <sc-for list="{{ history }}" as="h" hint-placeholder-count="2">
+                <div style="background:#FFFFFF;border-radius:20px;padding:16px 18px;box-shadow:0 2px 8px rgba(35,32,26,.05);display:flex;align-items:center;gap:14px">
+                  <div style="flex:1;display:flex;flex-direction:column;gap:3px">
+                    <span style="font-size:15px;font-weight:700;color:#23201A">{{ h.title }}</span>
+                    <span style="font-size:12.5px;color:#8A8375">{{ h.sub }}</span>
+                  </div>
+                  <div onClick="{{ h.onReorder }}" style="border:1.5px solid #E07A28;border-radius:999px;padding:8px 18px;font-size:13px;font-weight:700;color:#B46220;cursor:pointer" style-hover="background:#FBE9D7">Reorder</div>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ isWallet }}" hint-placeholder-val="{{ false }}">
+          <div style="flex:1;display:flex;flex-direction:column;padding:76px 20px 0;box-sizing:border-box;overflow:auto">
+            <div style="font-size:26px;font-weight:800;font-family:'Sora',sans-serif;color:#23201A">Wallet</div>
+            <div style="margin-top:14px;background:linear-gradient(135deg,#2A5B66 0%,#1E4650 100%);border-radius:24px;padding:22px;display:flex;flex-direction:column;gap:4px;box-shadow:0 10px 24px rgba(42,91,102,.3)">
+              <span style="font-size:13px;color:rgba(255,255,255,.65)">GhazGo credit</span>
+              <span style="font-family:'Sora',sans-serif;font-weight:800;font-size:34px;color:#FFF">JD 4.50</span>
+            </div>
+            <div style="margin-top:20px;font-size:13px;font-weight:600;color:#8A8375;letter-spacing:.02em;padding:0 4px">PAYMENT METHOD — tap to set default</div>
+            <div style="margin-top:10px;background:#FFFFFF;border-radius:22px;box-shadow:0 2px 8px rgba(35,32,26,.05);display:flex;flex-direction:column;padding:4px 18px;margin-bottom:20px">
+              <sc-for list="{{ wallets }}" as="w" hint-placeholder-count="4">
+                <div onClick="{{ w.onPick }}" style="display:flex;align-items:center;gap:14px;min-height:56px;cursor:pointer;border-bottom:1px solid rgba(0,0,0,.05)">
+                  <div style="width:36px;height:36px;border-radius:10px;background:{{ w.iconBg }};display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:{{ w.iconC }};font-family:'Sora',sans-serif">{{ w.mono }}</div>
+                  <span style="flex:1;font-size:16px;color:#23201A">{{ w.name }}</span>
+                  <sc-if value="{{ w.selected }}" hint-placeholder-val="{{ false }}">
+                    <span style="font-size:10px;font-weight:700;color:#2A7A4B;background:#EAF2EA;border-radius:5px;padding:3px 7px">DEFAULT</span>
+                  </sc-if>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+        </sc-if>
+
+        <!-- tab bar -->
+        <div style="background:rgba(255,255,255,.92);backdrop-filter:blur(12px);border-top:1px solid rgba(0,0,0,.06);display:flex;padding:12px 28px 30px;flex-shrink:0">
+          <div onClick="{{ tabHome }}" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer">
+            <svg width="22" height="20" viewBox="0 0 22 20"><path d="M2 9L11 2l9 7M4.5 8.5V18h13V8.5" stroke="{{ homeC }}" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+            <span style="font-size:11px;font-weight:600;color:{{ homeC }}">Home</span>
+          </div>
+          <div onClick="{{ tabOrders }}" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer">
+            <svg width="20" height="20" viewBox="0 0 20 20"><path d="M3 4h14M3 10h14M3 16h9" stroke="{{ ordersC }}" stroke-width="2" stroke-linecap="round"></path></svg>
+            <span style="font-size:11px;font-weight:600;color:{{ ordersC }}">Orders</span>
+          </div>
+          <div onClick="{{ tabWallet }}" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer">
+            <svg width="22" height="18" viewBox="0 0 22 18"><rect x="1" y="1" width="20" height="16" rx="4" stroke="{{ walletC }}" stroke-width="2" fill="none"></rect><path d="M1 6h20" stroke="{{ walletC }}" stroke-width="2"></path></svg>
+            <span style="font-size:11px;font-weight:600;color:{{ walletC }}">Wallet</span>
+          </div>
+        </div>
+
+        <!-- confirm sheet overlay -->
+        <sc-if value="{{ showConfirm }}" hint-placeholder-val="{{ false }}">
+          <div style="position:absolute;inset:0;background:rgba(20,16,10,.45);display:flex;flex-direction:column;justify-content:flex-end;z-index:30">
+            <div onClick="{{ closeConfirm }}" style="flex:1"></div>
+            <div style="background:#FFF;border-radius:28px 28px 0 0;padding:12px 24px 44px;display:flex;flex-direction:column;animation:ggUp .25s ease-out">
+              <div style="width:40px;height:5px;border-radius:99px;background:rgba(0,0,0,.15);align-self:center"></div>
+              <div style="font-family:'Sora',sans-serif;font-weight:800;font-size:20px;color:#23201A;margin-top:16px">Confirm order</div>
+              <div style="margin-top:14px;display:flex;flex-direction:column;gap:10px;font-size:14.5px;color:#544E43">
+                <div style="display:flex;justify-content:space-between"><span>{{ qty }} × 12.5 kg swap</span><span style="font-family:'Sora',sans-serif;font-weight:600">{{ cylStr }}</span></div>
+                <sc-if value="{{ urgent }}" hint-placeholder-val="{{ false }}">
+                  <div style="display:flex;justify-content:space-between"><span>Urgent delivery</span><span style="font-family:'Sora',sans-serif;font-weight:600">JD 1.00</span></div>
+                </sc-if>
+                <div style="display:flex;justify-content:space-between"><span>Delivery fee</span><span style="font-family:'Sora',sans-serif;font-weight:600">JD 0.75</span></div>
+                <div style="height:1px;background:rgba(0,0,0,.08)"></div>
+                <div style="display:flex;justify-content:space-between;font-weight:700;color:#23201A;font-size:16px"><span>Total</span><span style="font-family:'Sora',sans-serif;font-weight:800">{{ totalStr }}</span></div>
+              </div>
+              <div style="margin-top:16px;font-size:12px;font-weight:600;color:#8A8375;letter-spacing:.02em">PAY WITH</div>
+              <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">
+                <sc-for list="{{ payChips }}" as="p" hint-placeholder-count="4">
+                  <div onClick="{{ p.onPick }}" style="border-radius:999px;padding:9px 16px;font-size:13px;font-weight:700;cursor:pointer;border:1.5px solid {{ p.border }};background:{{ p.bg }};color:{{ p.color }}">{{ p.name }}</div>
+                </sc-for>
+              </div>
+              <div onClick="{{ confirmOrder }}" style="margin-top:18px;background:#E07A28;border-radius:999px;height:54px;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:800;color:#FFF;box-shadow:0 6px 16px rgba(224,122,40,.35);cursor:pointer" style-hover="background:#CF6C1F">Confirm — {{ totalStr }}</div>
+            </div>
+          </div>
+        </sc-if>
+      </div>
+    </sc-if>
+
+    <!-- ══════════ CUSTOMER: MATCHING ══════════ -->
+    <sc-if value="{{ isMatching }}" hint-placeholder-val="{{ false }}">
+      <div style="height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#F6F2EB;padding:0 40px;box-sizing:border-box">
+        <div style="width:84px;height:84px;border-radius:26px;background:#2A5B66;display:flex;align-items:center;justify-content:center;animation:ggPulse 1.4s infinite">
+          <div style="width:36px;height:36px;background:#E07A28;border-radius:0 50% 50% 50%;animation:ggSpin 1.4s infinite ease-in-out"></div>
+        </div>
+        <div style="margin-top:26px;font-family:'Sora',sans-serif;font-weight:800;font-size:22px;color:#23201A;text-align:center">Finding the nearest dealer…</div>
+        <div style="margin-top:10px;font-size:14px;color:#8A8375;text-align:center">Matching you with dealers online in Abdoun</div>
+        <div onClick="{{ cancelOrder }}" style="margin-top:40px;font-size:14px;font-weight:600;color:#B46220;cursor:pointer">Cancel order</div>
+      </div>
+    </sc-if>
+
+    <!-- ══════════ CUSTOMER: TRACKING ══════════ -->
+    <sc-if value="{{ isTracking }}" hint-placeholder-val="{{ false }}">
+      <div style="height:100%;position:relative;background:#EAE4D6;overflow:hidden">
+        <div style="position:absolute;left:-40px;right:-40px;top:120px;height:14px;background:#F7F3EA;transform:rotate(-8deg)"></div>
+        <div style="position:absolute;left:-40px;right:-40px;top:300px;height:22px;background:#F7F3EA;transform:rotate(4deg)"></div>
+        <div style="position:absolute;top:-60px;bottom:200px;left:110px;width:16px;background:#F7F3EA;transform:rotate(10deg)"></div>
+        <div style="position:absolute;top:-60px;bottom:100px;left:290px;width:12px;background:#F7F3EA;transform:rotate(-6deg)"></div>
+        <div style="position:absolute;left:150px;top:150px;width:90px;height:70px;background:#E0D8C6;border-radius:8px;transform:rotate(-8deg)"></div>
+        <div style="position:absolute;left:250px;top:330px;width:110px;height:80px;background:#DCE3D4;border-radius:40px 12px 40px 12px;transform:rotate(4deg)"></div>
+        <svg width="402" height="560" viewBox="0 0 402 560" style="position:absolute;top:0;left:0">
+          <path d="M 320 130 C 250 170, 260 260, 190 300 S 90 400, 95 470" stroke="#E07A28" stroke-width="5" fill="none" stroke-linecap="round" stroke-dasharray="1 10"></path>
+        </svg>
+        <div style="position:absolute;left:296px;top:106px;width:48px;height:48px;border-radius:50%;background:#E07A28;border:4px solid #FFF;box-shadow:0 4px 12px rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center;animation:ggPulse 2.2s infinite">
+          <svg width="22" height="16" viewBox="0 0 22 16"><rect x="1" y="4" width="12" height="9" rx="1.5" fill="#FFF"></rect><path d="M13 7h4l3 3v3h-7z" fill="#FFF"></path></svg>
+        </div>
+        <div style="position:absolute;left:77px;top:452px;width:36px;height:36px;border-radius:50%;background:#23201A;border:4px solid #FFF;box-shadow:0 4px 12px rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center">
+          <div style="width:10px;height:10px;border-radius:50%;background:#FFF"></div>
+        </div>
+        <div style="position:absolute;top:74px;left:50%;transform:translateX(-50%);background:#23201A;color:#FFF;border-radius:999px;padding:10px 20px;font-size:14px;font-weight:600;box-shadow:0 6px 16px rgba(0,0,0,.25);white-space:nowrap">Arriving in <span style="font-family:'Sora',sans-serif;color:#F2A868">{{ eta }} min</span></div>
+        <div style="position:absolute;left:0;right:0;bottom:0;background:#FFFFFF;border-radius:28px 28px 0 0;box-shadow:0 -8px 30px rgba(35,32,26,.15);padding:10px 22px 44px;display:flex;flex-direction:column">
+          <div style="width:40px;height:5px;border-radius:99px;background:rgba(0,0,0,.15);align-self:center"></div>
+          <div style="display:flex;align-items:center;gap:14px;margin-top:16px">
+            <div style="width:52px;height:52px;border-radius:50%;background:#2A5B66;display:flex;align-items:center;justify-content:center;font-family:'Sora',sans-serif;font-weight:700;font-size:17px;color:#FFF">AK</div>
+            <div style="flex:1;display:flex;flex-direction:column;gap:2px">
+              <span style="font-size:17px;font-weight:700;color:#23201A">Abu Khaled</span>
+              <span style="font-size:13px;color:#8A8375">Al-Salam Gas · ★ 4.9 · <span style="font-family:'Sora',sans-serif;background:#F1EADF;border-radius:5px;padding:1px 6px;color:#544E43">22-14536</span></span>
+            </div>
+            <div style="width:44px;height:44px;border-radius:50%;background:#F1EADF;display:flex;align-items:center;justify-content:center">
+              <svg width="18" height="18" viewBox="0 0 18 18"><path d="M4 2h3l1.5 4L6 8c1 2 3 4 5 5l2-2.5 4 1.5v3c0 1-1 2-2 2C7.5 16.5 1.5 10.5 1 4c0-1 1-2 2-2z" fill="#544E43" transform="scale(0.9)"></path></svg>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;margin-top:20px;padding:0 4px">
+            <div style="width:22px;height:22px;border-radius:50%;background:#2A7A4B;display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg width="10" height="8" viewBox="0 0 10 8"><path d="M1 4l2.5 2.5L9 1" stroke="#FFF" stroke-width="2" fill="none" stroke-linecap="round"></path></svg></div>
+            <div style="flex:1;height:3px;background:#2A7A4B"></div>
+            <div style="width:22px;height:22px;border-radius:50%;background:{{ pickedBg }};display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg width="10" height="8" viewBox="0 0 10 8"><path d="M1 4l2.5 2.5L9 1" stroke="#FFF" stroke-width="2" fill="none" stroke-linecap="round"></path></svg></div>
+            <div style="flex:1;height:3px;background:{{ pickedLine }}"></div>
+            <div style="width:22px;height:22px;border-radius:50%;background:#E07A28;flex-shrink:0;animation:ggPulse 2.2s infinite"></div>
+            <div style="flex:1;height:3px;background:#E5DECF"></div>
+            <div style="width:22px;height:22px;border-radius:50%;background:#E5DECF;flex-shrink:0"></div>
+          </div>
+          <div style="display:flex;justify-content:space-between;margin-top:8px;font-size:11px;color:#8A8375">
+            <span style="color:#2A7A4B;font-weight:600">Matched</span><span style="font-weight:600;color:{{ pickedText }}">Picked up</span><span style="color:#E07A28;font-weight:700">On the way</span><span>Delivered</span>
+          </div>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- ══════════ CUSTOMER: DELIVERED ══════════ -->
+    <sc-if value="{{ isDelivered }}" hint-placeholder-val="{{ false }}">
+      <div style="height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#F6F2EB;padding:0 32px;box-sizing:border-box">
+        <div style="width:84px;height:84px;border-radius:50%;background:#2A7A4B;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 24px rgba(42,122,75,.3);animation:ggUp .3s ease-out">
+          <svg width="36" height="28" viewBox="0 0 14 12"><path d="M1 6l4 4L13 2" stroke="#FFF" stroke-width="2.5" fill="none" stroke-linecap="round"></path></svg>
+        </div>
+        <div style="margin-top:22px;font-family:'Sora',sans-serif;font-weight:800;font-size:26px;color:#23201A">Delivered!</div>
+        <div style="margin-top:8px;font-size:14px;color:#8A8375;text-align:center">{{ activeSummary }}</div>
+        <div style="margin-top:24px;font-size:13px;font-weight:600;color:#8A8375">RATE ABU KHALED</div>
+        <div style="display:flex;gap:8px;margin-top:10px">
+          <sc-for list="{{ stars }}" as="s" hint-placeholder-count="5">
+            <div onClick="{{ s.onTap }}" style="font-size:34px;cursor:pointer;color:{{ s.color }};line-height:1">★</div>
+          </sc-for>
+        </div>
+        <div onClick="{{ finishOrder }}" style="margin-top:36px;background:#E07A28;border-radius:999px;height:54px;padding:0 60px;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:800;color:#FFF;box-shadow:0 6px 16px rgba(224,122,40,.35);cursor:pointer" style-hover="background:#CF6C1F">Done</div>
+      </div>
+    </sc-if>
+
+    <!-- ══════════ DEALER: QUEUE ══════════ -->
+    <sc-if value="{{ isQueue }}" hint-placeholder-val="{{ false }}">
+      <div style="height:100%;display:flex;flex-direction:column;background:#191511;padding:76px 20px 0;box-sizing:border-box;overflow:auto">
+        <div style="display:flex;align-items:center;justify-content:space-between">
+          <div style="display:flex;flex-direction:column;gap:2px">
+            <span style="font-size:13px;color:#9B9182">Al-Salam Gas</span>
+            <span style="font-size:23px;font-weight:800;font-family:'Sora',sans-serif;color:#F4EFE6">{{ onlineTitle }}</span>
+          </div>
+          <div onClick="{{ toggleOnline }}" style="width:52px;height:31px;border-radius:999px;background:{{ onlineBg }};position:relative;cursor:pointer;transition:background .2s">
+            <div style="position:absolute;top:2.5px;left:3px;width:26px;height:26px;border-radius:50%;background:#FFF;box-shadow:0 1px 3px rgba(0,0,0,.3);transform:{{ onlineKnob }};transition:transform .2s"></div>
+          </div>
+        </div>
+        <div style="margin-top:14px;background:#221E18;border-radius:20px;padding:16px 20px;display:flex">
+          <div style="flex:1;display:flex;flex-direction:column;gap:2px">
+            <span style="font-size:12px;color:#9B9182">Today</span>
+            <span style="font-family:'Sora',sans-serif;font-weight:700;font-size:21px;color:#F4EFE6">{{ earningsStr }}</span>
+          </div>
+          <div style="width:1px;background:rgba(255,255,255,.08)"></div>
+          <div style="flex:1;display:flex;flex-direction:column;gap:2px;padding-left:20px">
+            <span style="font-size:12px;color:#9B9182">Orders</span>
+            <span style="font-family:'Sora',sans-serif;font-weight:700;font-size:21px;color:#F4EFE6">{{ deliveredCount }}</span>
+          </div>
+          <div style="width:1px;background:rgba(255,255,255,.08)"></div>
+          <div style="flex:1;display:flex;flex-direction:column;gap:2px;padding-left:20px">
+            <span style="font-size:12px;color:#9B9182">Rating</span>
+            <span style="font-family:'Sora',sans-serif;font-weight:700;font-size:21px;color:#F4EFE6">4.9</span>
+          </div>
+        </div>
+
+        <sc-if value="{{ hasRequest }}" hint-placeholder-val="{{ false }}">
+          <div style="margin-top:14px;background:#241B10;border:2px solid #E07A28;border-radius:24px;padding:18px 20px;display:flex;flex-direction:column;gap:11px;animation:ggPulse 2.2s infinite">
+            <div style="display:flex;align-items:center;justify-content:space-between">
+              <span style="font-size:12px;font-weight:800;letter-spacing:.08em;color:#F2A868">NEW REQUEST · {{ reqKm }} KM</span>
+              <span style="font-family:'Sora',sans-serif;font-weight:700;font-size:15px;color:#F2A868">0:{{ reqTimerStr }}</span>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:3px">
+              <span style="font-size:17px;font-weight:700;color:#F4EFE6">{{ reqAddr }}</span>
+              <span style="font-size:13px;color:#9B9182">{{ reqItems }} · {{ reqWho }}</span>
+            </div>
+            <div style="display:flex;align-items:baseline;gap:6px">
+              <span style="font-family:'Sora',sans-serif;font-weight:800;font-size:24px;color:#F4EFE6">{{ reqPayout }}</span>
+              <span style="font-size:13px;color:#9B9182">{{ reqPay }}</span>
+            </div>
+            <div style="display:flex;gap:10px;margin-top:2px">
+              <div onClick="{{ declineReq }}" style="flex:1;background:rgba(255,255,255,.08);border-radius:999px;height:48px;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:600;color:#9B9182;cursor:pointer">Decline</div>
+              <div onClick="{{ acceptReq }}" style="flex:2;background:#E07A28;border-radius:999px;height:48px;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:800;color:#FFF;cursor:pointer" style-hover="background:#CF6C1F">Accept</div>
+            </div>
+          </div>
+        </sc-if>
+        <sc-if value="{{ waitingRequest }}" hint-placeholder-val="{{ false }}">
+          <div style="margin-top:14px;border:1.5px dashed rgba(255,255,255,.15);border-radius:24px;padding:24px;display:flex;flex-direction:column;align-items:center;gap:8px">
+            <div style="width:10px;height:10px;border-radius:50%;background:#E07A28;animation:ggDot 1.2s infinite"></div>
+            <span style="font-size:13.5px;color:#9B9182">{{ waitText }}</span>
+          </div>
+        </sc-if>
+
+        <div style="margin-top:20px;font-size:12px;font-weight:700;color:#9B9182;letter-spacing:.08em;padding:0 4px">IN PROGRESS</div>
+        <div style="margin-top:10px;display:flex;flex-direction:column;gap:10px;padding-bottom:40px">
+          <sc-for list="{{ dealerJobs }}" as="j" hint-placeholder-count="2">
+            <div style="background:#221E18;border-radius:20px;padding:15px 18px;display:flex;align-items:center;gap:14px">
+              <div style="width:42px;height:42px;border-radius:50%;background:{{ j.avatarBg }};display:flex;align-items:center;justify-content:center;font-family:'Sora',sans-serif;font-weight:700;font-size:14px;color:#FFF">{{ j.initials }}</div>
+              <div style="flex:1;display:flex;flex-direction:column;gap:2px">
+                <span style="font-size:15px;font-weight:700;color:#F4EFE6">{{ j.title }}</span>
+                <span style="font-size:12.5px;color:#9B9182">{{ j.sub }}</span>
+              </div>
+              <span style="font-size:11px;font-weight:700;color:{{ j.chipC }};background:{{ j.chipBg }};border-radius:6px;padding:4px 8px">{{ j.chip }}</span>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- ══════════ DEALER: ACTIVE DELIVERY ══════════ -->
+    <sc-if value="{{ isDealerDelivery }}" hint-placeholder-val="{{ false }}">
+      <div style="height:100%;position:relative;background:#211D17;overflow:hidden">
+        <div style="position:absolute;left:-40px;right:-40px;top:140px;height:14px;background:#2C271F;transform:rotate(-8deg)"></div>
+        <div style="position:absolute;left:-40px;right:-40px;top:310px;height:22px;background:#2C271F;transform:rotate(4deg)"></div>
+        <div style="position:absolute;top:-60px;bottom:200px;left:120px;width:16px;background:#2C271F;transform:rotate(10deg)"></div>
+        <svg width="402" height="560" viewBox="0 0 402 560" style="position:absolute;top:0;left:0">
+          <path d="M 90 150 C 160 200, 150 280, 220 330 S 310 420, 300 470" stroke="#E07A28" stroke-width="5" fill="none" stroke-linecap="round" stroke-dasharray="1 10"></path>
+        </svg>
+        <div style="position:absolute;left:66px;top:126px;width:48px;height:48px;border-radius:50%;background:#E07A28;border:4px solid #191511;display:flex;align-items:center;justify-content:center;animation:ggPulse 2.2s infinite">
+          <svg width="22" height="16" viewBox="0 0 22 16"><rect x="1" y="4" width="12" height="9" rx="1.5" fill="#FFF"></rect><path d="M13 7h4l3 3v3h-7z" fill="#FFF"></path></svg>
+        </div>
+        <div style="position:absolute;left:282px;top:452px;width:36px;height:36px;border-radius:50%;background:#F4EFE6;border:4px solid #191511;display:flex;align-items:center;justify-content:center">
+          <div style="width:10px;height:10px;border-radius:50%;background:#23201A"></div>
+        </div>
+        <div style="position:absolute;top:74px;left:50%;transform:translateX(-50%);background:#F4EFE6;color:#23201A;border-radius:999px;padding:10px 20px;font-size:14px;font-weight:700;box-shadow:0 6px 16px rgba(0,0,0,.4);white-space:nowrap">On the way · <span style="color:#B46220">8 min to drop-off</span></div>
+        <div style="position:absolute;left:0;right:0;bottom:0;background:#221E18;border-radius:28px 28px 0 0;box-shadow:0 -8px 30px rgba(0,0,0,.5);padding:10px 22px 44px;display:flex;flex-direction:column">
+          <div style="width:40px;height:5px;border-radius:99px;background:rgba(255,255,255,.2);align-self:center"></div>
+          <div style="display:flex;align-items:center;gap:14px;margin-top:16px">
+            <div style="width:52px;height:52px;border-radius:50%;background:#2A5B66;display:flex;align-items:center;justify-content:center;font-family:'Sora',sans-serif;font-weight:700;font-size:17px;color:#FFF">{{ curInitials }}</div>
+            <div style="flex:1;display:flex;flex-direction:column;gap:2px">
+              <span style="font-size:17px;font-weight:700;color:#F4EFE6">{{ curWho }}</span>
+              <span style="font-size:13px;color:#9B9182">{{ curAddr }}</span>
+            </div>
+            <div style="width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center">
+              <svg width="18" height="18" viewBox="0 0 18 18"><path d="M4 2h3l1.5 4L6 8c1 2 3 4 5 5l2-2.5 4 1.5v3c0 1-1 2-2 2C7.5 16.5 1.5 10.5 1 4c0-1 1-2 2-2z" fill="#F4EFE6" transform="scale(0.9)"></path></svg>
+            </div>
+          </div>
+          <div style="margin-top:14px;background:rgba(255,255,255,.05);border-radius:14px;padding:12px 16px;display:flex;justify-content:space-between;font-size:14px">
+            <span style="color:#9B9182">{{ curItems }}</span>
+            <span style="color:#F4EFE6;font-weight:700;font-family:'Sora',sans-serif">{{ curCollect }}</span>
+          </div>
+          <div onClick="{{ markDelivered }}" style="margin-top:14px;background:#2A7A4B;border-radius:999px;height:54px;display:flex;align-items:center;justify-content:center;gap:10px;font-size:16px;font-weight:800;color:#FFF;cursor:pointer" style-hover="background:#236A40">
+            <svg width="14" height="12" viewBox="0 0 14 12"><path d="M1 6l4 4L13 2" stroke="#FFF" stroke-width="2.5" fill="none" stroke-linecap="round"></path></svg>
+            Mark delivered
+          </div>
+        </div>
+      </div>
+    </sc-if>
+
+  </x-import>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{
+  &quot;fastDemo&quot;: {&quot;editor&quot;: &quot;boolean&quot;, &quot;default&quot;: true, &quot;tsType&quot;: &quot;boolean&quot;, &quot;label&quot;: &quot;Fast demo timers (ETA counts down quickly)&quot;}
+}">
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.pool = [
+      { addr: 'Bldg 14, Zahran St — Abdoun', who: 'Rana S. · ★ 4.8', initials: 'RS', items: '1 × 12.5 kg swap', payout: 8.25, pay: 'cash on delivery', collect: 'Collect JD 8.25 cash', km: '0.8' },
+      { addr: 'Villa 22, Al-Kursi St — Sweifieh', who: 'Mohammad H. · ★ 4.6', initials: 'MH', items: '2 × 12.5 kg swap', payout: 15.75, pay: 'CliQ', collect: 'Paid via CliQ', km: '1.4' },
+      { addr: 'Apt 6, Mecca St — Um Uthaina', who: 'Layla K. · ★ 5.0', initials: 'LK', items: '1 × 12.5 kg swap · urgent', payout: 9.25, pay: 'Zain Cash', collect: 'Paid via Zain Cash', km: '2.0' },
+    ];
+    this.state = {
+      app: 'customer', screen: 'login',
+      phone: '', code: '',
+      qty: 1, urgent: false, pay: 'Cash', showConfirm: false,
+      eta: 12, sub: 0, matchT: 0, rating: 0,
+      activeOrder: null,
+      history: [
+        { title: '1 × 12.5 kg swap', sub: 'Jun 21 · Al-Salam Gas · Cash · JD 8.25', qty: 1, urgent: false },
+        { title: '2 × 12.5 kg swap', sub: 'May 30 · Petra Cylinders · CliQ · JD 15.75', qty: 2, urgent: false },
+      ],
+      online: true, request: this.pool[0], reqTimer: 15, respawn: 0, poolIdx: 1,
+      current: null, earnings: 86.25, deliveredCount: 14,
+      dealerScreen: 'queue',
+      doneJobs: [],
+    };
+  }
+
+  componentDidMount() {
+    this.timer = setInterval(() => this.tick(), 1000);
+  }
+  componentWillUnmount() {
+    clearInterval(this.timer);
+  }
+
+  tick() {
+    this.setState(s => {
+      const n = {};
+      if (s.app === 'customer') {
+        if (s.screen === 'matching') {
+          n.matchT = s.matchT - 1;
+          if (n.matchT <= 0) { n.screen = 'tracking'; n.eta = 12; n.sub = 0; }
+        } else if (s.screen === 'tracking' || (s.activeOrder && ['home','orders','wallet'].includes(s.screen))) {
+          const speed = (this.props.fastDemo ?? true) ? 2 : 6;
+          n.sub = (s.sub || 0) + 1;
+          if (n.sub >= speed) {
+            n.sub = 0; n.eta = s.eta - 1;
+            if (n.eta <= 0) { n.eta = 0; n.screen = 'delivered'; }
+          }
+        }
+      } else if (s.dealerScreen === 'queue' && s.online) {
+        if (s.request) {
+          n.reqTimer = s.reqTimer - 1;
+          if (n.reqTimer <= 0) { n.request = null; n.respawn = 5; }
+        } else if (s.respawn > 0) {
+          n.respawn = s.respawn - 1;
+          if (n.respawn === 0) {
+            n.request = this.pool[s.poolIdx % this.pool.length];
+            n.poolIdx = s.poolIdx + 1;
+            n.reqTimer = 15;
+          }
+        }
+      }
+      return n;
+    });
+  }
+
+  total() {
+    const s = this.state;
+    return 7.5 * s.qty + 0.75 + (s.urgent ? 1 : 0);
+  }
+  jd(x) { return 'JD ' + x.toFixed(2); }
+
+  renderVals() {
+    const s = this.state;
+    const jd = this.jd.bind(this);
+    const isDealer = s.app === 'dealer';
+    const isCustomer = !isDealer;
+    const isTab = isCustomer && ['home', 'orders', 'wallet'].includes(s.screen);
+    const total = this.total();
+    const code = s.code;
+
+    const digits = ['1','2','3','4','5','6','7','8','9','','0','⌫'];
+    const keypad = digits.map(d => ({
+      label: d,
+      bg: d === '' ? 'transparent' : '#FFFFFF',
+      onTap: () => {
+        if (d === '') return;
+        this.setState(st => {
+          if (d === '⌫') return { code: st.code.slice(0, -1) };
+          if (st.code.length >= 4) return {};
+          const c = st.code + d;
+          if (c.length === 4) setTimeout(() => this.setState({ screen: 'home', code: '' }), 450);
+          return { code: c };
+        });
+      },
+    }));
+
+    const payNames = ['Cash', 'CliQ', 'Zain Cash', 'Card'];
+    const payChips = payNames.map(p => {
+      const sel = s.pay === p;
+      return {
+        name: p,
+        border: sel ? '#E07A28' : 'rgba(0,0,0,.15)',
+        bg: sel ? '#FBE9D7' : '#FFF',
+        color: sel ? '#B46220' : '#544E43',
+        onPick: () => this.setState({ pay: p }),
+      };
+    });
+
+    const walletDefs = [
+      { name: 'Cash on delivery', key: 'Cash', mono: 'JD', iconBg: '#EAF2EA', iconC: '#2A7A4B' },
+      { name: 'CliQ instant transfer', key: 'CliQ', mono: 'CQ', iconBg: '#EEE7F7', iconC: '#6A4E9C' },
+      { name: 'Zain Cash wallet', key: 'Zain Cash', mono: 'ZC', iconBg: '#F3E9E9', iconC: '#9C3B3B' },
+      { name: 'eFAWATEERcom', key: 'eFAWATEERcom', mono: 'eF', iconBg: '#E9EEF3', iconC: '#33628C' },
+      { name: 'Visa ·· 4821', key: 'Card', mono: 'VS', iconBg: '#F1EADF', iconC: '#544E43' },
+    ];
+    const wallets = walletDefs.map(w => ({
+      ...w,
+      selected: s.pay === w.key,
+      onPick: () => this.setState({ pay: w.key }),
+    }));
+
+    const history = s.history.map(h => ({
+      ...h,
+      onReorder: () => this.setState({ qty: h.qty, urgent: h.urgent, screen: 'home', showConfirm: true }),
+    }));
+
+    const stars = [1,2,3,4,5].map(i => ({
+      color: i <= s.rating ? '#E07A28' : '#E5DECF',
+      onTap: () => this.setState({ rating: i }),
+    }));
+
+    const activeSummary = s.activeOrder
+      ? s.activeOrder.qty + ' × 12.5 kg swap · ' + s.activeOrder.pay + ' · ' + jd(s.activeOrder.total)
+      : '';
+
+    const r = s.request;
+    const jobs = [];
+    if (s.current) jobs.push({
+      initials: s.current.initials, avatarBg: '#2A5B66',
+      title: s.current.addr.split(' — ')[1] + ' · ' + s.current.who.split(' ·')[0],
+      sub: s.current.items + ' · ' + jd(s.current.payout),
+      chip: 'ON THE WAY', chipC: '#F2A868', chipBg: 'rgba(224,122,40,.15)',
+    });
+    s.doneJobs.forEach(d => jobs.push({
+      initials: d.initials, avatarBg: '#54604A',
+      title: d.addr.split(' — ')[1] + ' · ' + d.who.split(' ·')[0],
+      sub: d.items + ' · ' + jd(d.payout),
+      chip: 'DELIVERED', chipC: '#8FBF9F', chipBg: 'rgba(42,122,75,.2)',
+    }));
+    if (jobs.length === 0) jobs.push({
+      initials: '—', avatarBg: '#2E2921',
+      title: 'No active deliveries', sub: 'Accepted orders appear here',
+      chip: 'IDLE', chipC: '#9B9182', chipBg: 'rgba(255,255,255,.07)',
+    });
+
+    const seg = (on) => ({
+      bg: on ? '#FFFFFF' : 'transparent',
+      c: on ? '#23201A' : '#8A8375',
+      sh: on ? '0 1px 4px rgba(0,0,0,.12)' : 'none',
+    });
+    const ct = seg(isCustomer), dt = seg(isDealer);
+
+    return {
+      // mode switch
+      isDealer, custTabBg: ct.bg, custTabC: ct.c, custTabSh: ct.sh,
+      dealTabBg: dt.bg, dealTabC: dt.c, dealTabSh: dt.sh,
+      toCustomer: () => this.setState({ app: 'customer' }),
+      toDealer: () => this.setState({ app: 'dealer' }),
+      hintText: isDealer
+        ? 'Accept the incoming request, then mark it delivered — earnings update live'
+        : 'Tap through: login → code → order → track → rate',
+
+      // login / otp
+      isLogin: isCustomer && s.screen === 'login',
+      isOtp: isCustomer && s.screen === 'otp',
+      phoneDisplay: s.phone || '7 9X XXX XXXX',
+      phoneColor: s.phone ? '#23201A' : '#B5AC9C',
+      fillPhone: () => this.setState({ phone: '79 555 0142' }),
+      sendCode: () => this.setState({ phone: s.phone || '79 555 0142', screen: 'otp', code: '' }),
+      c1: code[0] || '', c2: code[1] || '', c3: code[2] || '', c4: code[3] || '',
+      b1: code.length === 0 ? '#E07A28' : 'transparent',
+      b2: code.length === 1 ? '#E07A28' : 'transparent',
+      b3: code.length === 2 ? '#E07A28' : 'transparent',
+      b4: code.length === 3 ? '#E07A28' : 'transparent',
+      keypad,
+
+      // tabs
+      isTabScreen: isTab,
+      isHome: s.screen === 'home',
+      isOrders: s.screen === 'orders',
+      isWallet: s.screen === 'wallet',
+      tabHome: () => this.setState({ screen: 'home' }),
+      tabOrders: () => this.setState({ screen: 'orders' }),
+      tabWallet: () => this.setState({ screen: 'wallet' }),
+      homeC: s.screen === 'home' ? '#E07A28' : '#A39A88',
+      ordersC: s.screen === 'orders' ? '#E07A28' : '#A39A88',
+      walletC: s.screen === 'wallet' ? '#E07A28' : '#A39A88',
+
+      // order controls
+      qty: s.qty,
+      incQty: () => this.setState(st => ({ qty: Math.min(5, st.qty + 1) })),
+      decQty: () => this.setState(st => ({ qty: Math.max(1, st.qty - 1) })),
+      urgent: s.urgent,
+      toggleUrgent: () => this.setState(st => ({ urgent: !st.urgent })),
+      urgentBg: s.urgent ? '#2A7A4B' : '#E5DECF',
+      urgentKnob: s.urgent ? 'translateX(18px)' : 'translateX(0)',
+      totalStr: jd(total),
+      cylStr: jd(7.5 * s.qty),
+      showConfirm: s.showConfirm,
+      openConfirm: () => this.setState({ showConfirm: true }),
+      closeConfirm: () => this.setState({ showConfirm: false }),
+      payChips,
+      confirmOrder: () => this.setState(st => ({
+        showConfirm: false, screen: 'matching', matchT: 3,
+        activeOrder: { qty: st.qty, pay: st.pay, total: this.total() },
+      })),
+
+      // matching / tracking / delivered
+      isMatching: isCustomer && s.screen === 'matching',
+      isTracking: isCustomer && s.screen === 'tracking',
+      isDelivered: isCustomer && s.screen === 'delivered',
+      cancelOrder: () => this.setState({ screen: 'home', activeOrder: null }),
+      goTracking: () => this.setState({ screen: 'tracking' }),
+      eta: s.eta,
+      hasActive: !!s.activeOrder && ['matching','tracking'].includes(s.screen) === false && !!s.activeOrder,
+      activeSummary,
+      pickedBg: s.eta <= 9 ? '#2A7A4B' : '#E5DECF',
+      pickedLine: s.eta <= 9 ? '#2A7A4B' : '#E5DECF',
+      pickedText: s.eta <= 9 ? '#2A7A4B' : '#8A8375',
+      stars,
+      finishOrder: () => this.setState(st => ({
+        screen: 'home', rating: 0, activeOrder: null, eta: 12,
+        history: [{
+          title: st.activeOrder.qty + ' × 12.5 kg swap',
+          sub: 'Today · Al-Salam Gas · ' + st.activeOrder.pay + ' · ' + jd(st.activeOrder.total),
+          qty: st.activeOrder.qty, urgent: false,
+        }, ...st.history],
+      })),
+      history,
+      wallets,
+
+      // dealer
+      isQueue: isDealer && s.dealerScreen === 'queue',
+      isDealerDelivery: isDealer && s.dealerScreen === 'delivery',
+      onlineTitle: s.online ? "You're online" : "You're offline",
+      onlineBg: s.online ? '#2A7A4B' : '#3A342B',
+      onlineKnob: s.online ? 'translateX(20px)' : 'translateX(0)',
+      toggleOnline: () => this.setState(st => ({ online: !st.online, request: st.online ? null : st.request, respawn: st.online ? 0 : 3 })),
+      earningsStr: jd(s.earnings),
+      deliveredCount: s.deliveredCount,
+      hasRequest: !!r && s.online,
+      waitingRequest: (!r || !s.online),
+      waitText: s.online ? 'Listening for nearby requests…' : 'Go online to receive requests',
+      reqAddr: r ? r.addr : '', reqWho: r ? r.who : '', reqItems: r ? r.items : '',
+      reqPayout: r ? jd(r.payout) : '', reqPay: r ? r.pay : '', reqKm: r ? r.km : '',
+      reqTimerStr: String(s.reqTimer).padStart(2, '0'),
+      acceptReq: () => this.setState(st => ({ current: st.request, request: null, dealerScreen: 'delivery' })),
+      declineReq: () => this.setState({ request: null, respawn: 5 }),
+      dealerJobs: jobs,
+      curWho: s.current ? s.current.who.split(' ·')[0] : '',
+      curInitials: s.current ? s.current.initials : '',
+      curAddr: s.current ? s.current.addr : '',
+      curItems: s.current ? s.current.items : '',
+      curCollect: s.current ? s.current.collect : '',
+      markDelivered: () => this.setState(st => ({
+        dealerScreen: 'queue',
+        earnings: st.earnings + (st.current ? st.current.payout : 0),
+        deliveredCount: st.deliveredCount + 1,
+        doneJobs: st.current ? [st.current, ...st.doneJobs] : st.doneJobs,
+        current: null, respawn: 4,
+      })),
+    };
+  }
+}
+</script>
+</body>
+</html>

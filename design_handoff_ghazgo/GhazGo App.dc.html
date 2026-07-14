@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet data-dc-atomics>
+<meta name="design_doc_mode" content="canvas">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#EFEAE1;font-family:system-ui,-apple-system,sans-serif}
+a{color:#B46220}a:hover{color:#8F4C15}
+.dv-turn{padding:40px 44px 32px;border-bottom:1px solid rgba(0,0,0,.08);scroll-margin-top:16px}
+.dv-thd{display:flex;align-items:baseline;gap:10px;margin:0 0 20px}
+.dv-tid{font:600 10px ui-monospace,Menlo,monospace;padding:3px 7px;background:#1a1a1a;color:#fff;border-radius:4px;text-decoration:none}
+.dv-tname{font:600 13px/1.2 system-ui,sans-serif;color:#1a1a1a}
+.dv-opts{display:flex;flex-wrap:wrap;gap:34px;align-items:flex-start}
+.dv-opt{flex:none;display:flex;flex-direction:column;gap:9px;scroll-margin-top:16px}
+.dv-oid{font:600 10.5px ui-monospace,Menlo,monospace;padding:3px 7px;background:rgba(0,0,0,.08);color:#1a1a1a;border-radius:5px;text-decoration:none}
+.dv-olabel{display:flex;align-items:baseline;gap:8px;font:400 11px/1.3 system-ui,sans-serif;color:rgba(0,0,0,.55)}
+.dv-opt:target .dv-oid{background:#2a78d6;color:#fff}
+.dv-next{margin:22px 0 0;font:12px/1.5 system-ui,sans-serif;color:rgba(0,0,0,.5)}
+@keyframes ggPulse{0%{box-shadow:0 0 0 0 rgba(224,122,40,.45)}70%{box-shadow:0 0 0 14px rgba(224,122,40,0)}100%{box-shadow:0 0 0 0 rgba(224,122,40,0)}}
+@keyframes ggDot{0%,100%{opacity:1}50%{opacity:.35}}
+</style>
+</helmet>
+
+<section class="dv-turn" id="t1">
+  <div class="dv-thd"><a class="dv-tid" href="#t1">1</a><span class="dv-tname">GhazGo — LPG cylinder delivery for Jordan (customer + dealer apps)</span></div>
+
+  <div style="max-width:760px;background:#FBF8F2;border:1px solid rgba(0,0,0,.08);border-radius:12px;padding:22px 26px;margin:0 0 28px;display:flex;flex-direction:column;gap:12px">
+    <div style="display:flex;align-items:center;gap:12px">
+      <div style="width:36px;height:36px;border-radius:10px;background:#2A5B66;display:flex;align-items:center;justify-content:center">
+        <div style="width:16px;height:16px;background:#E07A28;border-radius:0 50% 50% 50%;transform:rotate(45deg)"></div>
+      </div>
+      <div style="font-family:'Sora',sans-serif;font-weight:700;font-size:18px;color:#23201A">GhazGo <span style="font-weight:400;color:#8A8375;font-size:13px">— working name, swap for the real brand anytime</span></div>
+    </div>
+    <div style="font-size:13px;line-height:1.6;color:#544E43">
+      <strong>Assumptions:</strong> standard Jordanian 12.5&nbsp;kg cylinder swap at ~JD&nbsp;7.50 + small delivery fee; Uber-style auto-match to the nearest online dealer; cash is the default payment with CliQ / Zain Cash / eFAWATEERcom / card as options. Designed in English at iPhone scale — every layout mirrors cleanly for Arabic RTL (labels kept short, icons directional-safe).
+    </div>
+    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:11px;color:#8A8375">
+      <span style="font-weight:600;color:#544E43">Palette</span>
+      <span style="width:18px;height:18px;border-radius:5px;background:#E07A28;display:inline-block"></span>flame amber
+      <span style="width:18px;height:18px;border-radius:5px;background:#2A5B66;display:inline-block"></span>deep teal (trust / cylinders)
+      <span style="width:18px;height:18px;border-radius:5px;background:#F6F2EB;border:1px solid rgba(0,0,0,.1);display:inline-block"></span>warm paper
+      <span style="width:18px;height:18px;border-radius:5px;background:#191511;display:inline-block"></span>dealer dark
+      <span style="margin-left:8px;font-weight:600;color:#544E43">Type</span> Sora (numbers / brand) + system
+    </div>
+  </div>
+
+  <div style="font:600 12px system-ui,sans-serif;color:#544E43;margin:0 0 14px;text-transform:uppercase;letter-spacing:.08em">Customer app</div>
+  <div class="dv-opts" style="margin-bottom:36px">
+
+    <!-- ═══════════ 1a LOGIN ═══════════ -->
+    <div class="dv-opt" id="1a">
+      <div class="dv-olabel"><a class="dv-oid" href="#1a">1a</a>Onboarding — phone login (OTP)</div>
+      <x-import component-from-global-scope="IOSDevice" from="./ios-frame.jsx" keyboard="{{ showKeyboard }}" hint-size="402px,874px">
+        <div style="height:100%;display:flex;flex-direction:column;padding:120px 26px 40px;box-sizing:border-box;background:linear-gradient(180deg,#F8F4ED 0%,#F0E8DA 100%)">
+          <div style="width:64px;height:64px;border-radius:20px;background:#2A5B66;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 20px rgba(42,91,102,.25)">
+            <div style="width:28px;height:28px;background:#E07A28;border-radius:0 50% 50% 50%;transform:rotate(45deg);display:flex;align-items:center;justify-content:center">
+              <div style="width:11px;height:11px;background:#FBF3E4;border-radius:0 50% 50% 50%;transform:translate(2px,2px)"></div>
+            </div>
+          </div>
+          <div style="margin-top:22px;font-family:'Sora',sans-serif;font-weight:800;font-size:38px;color:#23201A;letter-spacing:-.5px">GhazGo</div>
+          <div style="margin-top:8px;font-size:17px;line-height:1.45;color:#544E43">Gas at your door in minutes.<br><span style="color:#8A8375;font-size:15px">الغاز عالباب — بدقائق</span></div>
+          <div style="flex:1"></div>
+          <div style="font-size:13px;font-weight:600;color:#8A8375;margin-bottom:8px;letter-spacing:.02em">PHONE NUMBER</div>
+          <div style="display:flex;align-items:center;gap:12px;background:#FFFFFF;border-radius:16px;padding:16px 18px;box-shadow:0 2px 8px rgba(35,32,26,.06)">
+            <span style="font-family:'Sora',sans-serif;font-weight:700;font-size:17px;color:#23201A">+962</span>
+            <div style="width:1px;height:22px;background:rgba(0,0,0,.1)"></div>
+            <span style="font-size:17px;color:#B5AC9C">7 9X XXX XXXX</span>
+          </div>
+          <div style="margin-top:14px;background:#E07A28;border-radius:999px;height:54px;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:700;color:#FFF;box-shadow:0 6px 16px rgba(224,122,40,.35)" style-hover="background:#CF6C1F">Send code</div>
+          <div style="margin-top:14px;font-size:12px;line-height:1.5;color:#8A8375;text-align:center">We'll text a 4-digit code. By continuing you agree to the <a href="#t1" style="color:#B46220">Terms</a>.</div>
+        </div>
+      </x-import>
+    </div>
+
+    <!-- ═══════════ 1b HOME / ORDER ═══════════ -->
+    <div class="dv-opt" id="1b">
+      <div class="dv-olabel"><a class="dv-oid" href="#1b">1b</a>Home — one-tap order</div>
+      <x-import component-from-global-scope="IOSDevice" from="./ios-frame.jsx" hint-size="402px,874px">
+        <div style="height:100%;display:flex;flex-direction:column;background:#F6F2EB;padding:76px 20px 0;box-sizing:border-box;position:relative">
+          <div style="font-size:14px;color:#8A8375">Good morning, Rana</div>
+          <div style="display:flex;align-items:center;gap:8px;margin-top:6px">
+            <div style="width:8px;height:8px;border-radius:50%;background:#E07A28"></div>
+            <span style="font-size:18px;font-weight:700;color:#23201A">Home — Abdoun, Amman</span>
+            <svg width="10" height="6" viewBox="0 0 10 6"><path d="M1 1l4 4 4-4" stroke="#8A8375" stroke-width="1.8" fill="none" stroke-linecap="round"></path></svg>
+          </div>
+
+          <div style="margin-top:20px;background:#FFFFFF;border-radius:24px;padding:22px;box-shadow:0 4px 16px rgba(35,32,26,.06);display:flex;gap:20px">
+            <div style="display:flex;flex-direction:column;align-items:center;flex-shrink:0">
+              <div style="width:16px;height:12px;background:#8E8879;border-radius:4px 4px 0 0"></div>
+              <div style="width:38px;height:12px;background:#C9C2B2;border-radius:6px 6px 0 0"></div>
+              <div style="width:78px;height:104px;background:linear-gradient(90deg,#255059 0%,#3A7280 42%,#2A5B66 100%);border-radius:14px 14px 20px 20px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:10px;box-sizing:border-box">
+                <span style="font-family:'Sora',sans-serif;font-weight:700;font-size:11px;color:rgba(255,255,255,.85)">12.5 kg</span>
+              </div>
+            </div>
+            <div style="flex:1;display:flex;flex-direction:column;gap:6px">
+              <div style="font-size:17px;font-weight:700;color:#23201A">Standard cylinder</div>
+              <div style="font-size:13px;color:#8A8375">Swap &amp; refill · sealed &amp; inspected</div>
+              <div style="font-family:'Sora',sans-serif;font-weight:800;font-size:28px;color:#23201A;margin-top:4px">JD 7.50</div>
+              <div style="display:flex;align-items:center;gap:6px;font-size:12px;color:#2A7A4B">
+                <div style="width:7px;height:7px;border-radius:50%;background:#2A7A4B;animation:ggDot 2s infinite"></div>
+                3 dealers online nearby · 25–35 min
+              </div>
+            </div>
+          </div>
+
+          <div style="margin-top:14px;background:#FFFFFF;border-radius:20px;padding:8px 18px;box-shadow:0 4px 16px rgba(35,32,26,.06);display:flex;flex-direction:column">
+            <div style="display:flex;align-items:center;justify-content:space-between;min-height:52px">
+              <span style="font-size:16px;color:#23201A">Quantity</span>
+              <div style="display:flex;align-items:center;gap:16px">
+                <div style="width:34px;height:34px;border-radius:50%;background:#F1EADF;display:flex;align-items:center;justify-content:center;font-size:20px;color:#8A8375">−</div>
+                <span style="font-family:'Sora',sans-serif;font-weight:700;font-size:18px;color:#23201A">1</span>
+                <div style="width:34px;height:34px;border-radius:50%;background:#23201A;display:flex;align-items:center;justify-content:center;font-size:20px;color:#FFF">+</div>
+              </div>
+            </div>
+            <div style="height:1px;background:rgba(0,0,0,.07)"></div>
+            <div style="display:flex;align-items:center;justify-content:space-between;min-height:52px">
+              <div style="display:flex;flex-direction:column">
+                <span style="font-size:16px;color:#23201A">Urgent delivery</span>
+                <span style="font-size:12px;color:#8A8375">Jump the queue · +JD 1.00</span>
+              </div>
+              <div style="width:48px;height:29px;border-radius:999px;background:#E5DECF;position:relative">
+                <div style="position:absolute;top:2.5px;left:3px;width:24px;height:24px;border-radius:50%;background:#FFF;box-shadow:0 1px 3px rgba(0,0,0,.2)"></div>
+              </div>
+            </div>
+          </div>
+
+          <div style="margin-top:18px;background:#E07A28;border-radius:999px;height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 24px;box-shadow:0 6px 16px rgba(224,122,40,.35)">
+            <span style="font-size:17px;font-weight:700;color:#FFF">Order now</span>
+            <span style="font-family:'Sora',sans-serif;font-weight:700;font-size:17px;color:#FFF">JD 7.50</span>
+          </div>
+
+          <div style="flex:1"></div>
+          <div style="margin:0 -20px;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);border-top:1px solid rgba(0,0,0,.06);display:flex;padding:12px 28px 30px">
+            <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px">
+              <svg width="22" height="20" viewBox="0 0 22 20"><path d="M2 9L11 2l9 7M4.5 8.5V18h13V8.5" stroke="#E07A28" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+              <span style="font-size:11px;font-weight:600;color:#E07A28">Home</span>
+            </div>
+            <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px">
+              <svg width="20" height="20" viewBox="0 0 20 20"><path d="M3 4h14M3 10h14M3 16h9" stroke="#A39A88" stroke-width="2" stroke-linecap="round"></path></svg>
+              <span style="font-size:11px;color:#A39A88">Orders</span>
+            </div>
+            <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px">
+              <svg width="22" height="18" viewBox="0 0 22 18"><rect x="1" y="1" width="20" height="16" rx="4" stroke="#A39A88" stroke-width="2" fill="none"></rect><path d="M1 6h20" stroke="#A39A88" stroke-width="2"></path></svg>
+              <span style="font-size:11px;color:#A39A88">Wallet</span>
+            </div>
+            <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px">
+              <svg width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="6" r="4" stroke="#A39A88" stroke-width="2" fill="none"></circle><path d="M2 19c1.5-4 4.5-6 8-6s6.5 2 8 6" stroke="#A39A88" stroke-width="2" fill="none" stroke-linecap="round"></path></svg>
+              <span style="font-size:11px;color:#A39A88">Profile</span>
+            </div>
+          </div>
+        </div>
+      </x-import>
+    </div>
+
+    <!-- ═══════════ 1c TRACKING ═══════════ -->
+    <div class="dv-opt" id="1c">
+      <div class="dv-olabel"><a class="dv-oid" href="#1c">1c</a>Track delivery — live map</div>
+      <x-import component-from-global-scope="IOSDevice" from="./ios-frame.jsx" hint-size="402px,874px">
+        <div style="height:100%;position:relative;background:#EAE4D6;overflow:hidden">
+          <!-- map placeholder: warm base + road strips -->
+          <div style="position:absolute;left:-40px;right:-40px;top:120px;height:14px;background:#F7F3EA;transform:rotate(-8deg)"></div>
+          <div style="position:absolute;left:-40px;right:-40px;top:300px;height:22px;background:#F7F3EA;transform:rotate(4deg)"></div>
+          <div style="position:absolute;left:-40px;right:-40px;top:470px;height:12px;background:#F7F3EA;transform:rotate(-3deg)"></div>
+          <div style="position:absolute;top:-60px;bottom:200px;left:110px;width:16px;background:#F7F3EA;transform:rotate(10deg)"></div>
+          <div style="position:absolute;top:-60px;bottom:100px;left:290px;width:12px;background:#F7F3EA;transform:rotate(-6deg)"></div>
+          <div style="position:absolute;left:150px;top:150px;width:90px;height:70px;background:#E0D8C6;border-radius:8px;transform:rotate(-8deg)"></div>
+          <div style="position:absolute;left:30px;top:350px;width:70px;height:90px;background:#E0D8C6;border-radius:8px;transform:rotate(4deg)"></div>
+          <div style="position:absolute;left:250px;top:330px;width:110px;height:80px;background:#DCE3D4;border-radius:40px 12px 40px 12px;transform:rotate(4deg)"></div>
+          <!-- route -->
+          <svg width="402" height="560" viewBox="0 0 402 560" style="position:absolute;top:0;left:0">
+            <path d="M 320 130 C 250 170, 260 260, 190 300 S 90 400, 95 470" stroke="#E07A28" stroke-width="5" fill="none" stroke-linecap="round" stroke-dasharray="1 10"></path>
+          </svg>
+          <!-- dealer/truck pin -->
+          <div style="position:absolute;left:296px;top:106px;width:48px;height:48px;border-radius:50%;background:#E07A28;border:4px solid #FFF;box-shadow:0 4px 12px rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center;animation:ggPulse 2.2s infinite">
+            <svg width="22" height="16" viewBox="0 0 22 16"><rect x="1" y="4" width="12" height="9" rx="1.5" fill="#FFF"></rect><path d="M13 7h4l3 3v3h-7z" fill="#FFF"></path><circle cx="5" cy="13.5" r="2.2" fill="#E07A28" stroke="#FFF" stroke-width="1.5"></circle><circle cx="16.5" cy="13.5" r="2.2" fill="#E07A28" stroke="#FFF" stroke-width="1.5"></circle></svg>
+          </div>
+          <!-- home pin -->
+          <div style="position:absolute;left:77px;top:452px;width:36px;height:36px;border-radius:50%;background:#23201A;border:4px solid #FFF;box-shadow:0 4px 12px rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center">
+            <div style="width:10px;height:10px;border-radius:50%;background:#FFF"></div>
+          </div>
+          <!-- ETA chip -->
+          <div style="position:absolute;top:74px;left:50%;transform:translateX(-50%);background:#23201A;color:#FFF;border-radius:999px;padding:10px 20px;font-size:14px;font-weight:600;box-shadow:0 6px 16px rgba(0,0,0,.25);white-space:nowrap">Arriving in <span style="font-family:'Sora',sans-serif;color:#F2A868">12 min</span></div>
+
+          <!-- bottom sheet -->
+          <div style="position:absolute;left:0;right:0;bottom:0;background:#FFFFFF;border-radius:28px 28px 0 0;box-shadow:0 -8px 30px rgba(35,32,26,.15);padding:10px 22px 44px;display:flex;flex-direction:column">
+            <div style="width:40px;height:5px;border-radius:99px;background:rgba(0,0,0,.15);align-self:center"></div>
+            <div style="display:flex;align-items:center;gap:14px;margin-top:16px">
+              <div style="width:52px;height:52px;border-radius:50%;background:#2A5B66;display:flex;align-items:center;justify-content:center;font-family:'Sora',sans-serif;font-weight:700;font-size:17px;color:#FFF">AK</div>
+              <div style="flex:1;display:flex;flex-direction:column;gap:2px">
+                <span style="font-size:17px;font-weight:700;color:#23201A">Abu Khaled</span>
+                <span style="font-size:13px;color:#8A8375">Al-Salam Gas · ★ 4.9 · <span style="font-family:'Sora',sans-serif;background:#F1EADF;border-radius:5px;padding:1px 6px;color:#544E43">22-14536</span></span>
+              </div>
+              <div style="display:flex;gap:10px">
+                <div style="width:44px;height:44px;border-radius:50%;background:#F1EADF;display:flex;align-items:center;justify-content:center">
+                  <svg width="18" height="18" viewBox="0 0 18 18"><path d="M4 2h3l1.5 4L6 8c1 2 3 4 5 5l2-2.5 4 1.5v3c0 1-1 2-2 2C7.5 16.5 1.5 10.5 1 4c0-1 1-2 2-2z" fill="#544E43" transform="scale(0.9)"></path></svg>
+                </div>
+                <div style="width:44px;height:44px;border-radius:50%;background:#F1EADF;display:flex;align-items:center;justify-content:center">
+                  <svg width="18" height="18" viewBox="0 0 18 18"><path d="M2 3h14v9H8l-4 3v-3H2z" fill="none" stroke="#544E43" stroke-width="1.8" stroke-linejoin="round"></path></svg>
+                </div>
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;margin-top:22px;padding:0 4px">
+              <div style="width:22px;height:22px;border-radius:50%;background:#2A7A4B;display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg width="10" height="8" viewBox="0 0 10 8"><path d="M1 4l2.5 2.5L9 1" stroke="#FFF" stroke-width="2" fill="none" stroke-linecap="round"></path></svg></div>
+              <div style="flex:1;height:3px;background:#2A7A4B"></div>
+              <div style="width:22px;height:22px;border-radius:50%;background:#2A7A4B;display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg width="10" height="8" viewBox="0 0 10 8"><path d="M1 4l2.5 2.5L9 1" stroke="#FFF" stroke-width="2" fill="none" stroke-linecap="round"></path></svg></div>
+              <div style="flex:1;height:3px;background:#2A7A4B"></div>
+              <div style="width:22px;height:22px;border-radius:50%;background:#E07A28;flex-shrink:0;animation:ggPulse 2.2s infinite"></div>
+              <div style="flex:1;height:3px;background:#E5DECF"></div>
+              <div style="width:22px;height:22px;border-radius:50%;background:#E5DECF;flex-shrink:0"></div>
+            </div>
+            <div style="display:flex;justify-content:space-between;margin-top:8px;font-size:11px;color:#8A8375;padding:0 0">
+              <span style="color:#2A7A4B;font-weight:600">Matched</span><span style="color:#2A7A4B;font-weight:600">Picked up</span><span style="color:#E07A28;font-weight:700">On the way</span><span>Delivered</span>
+            </div>
+          </div>
+        </div>
+      </x-import>
+    </div>
+
+    <!-- ═══════════ 1d DEALERS ═══════════ -->
+    <div class="dv-opt" id="1d">
+      <div class="dv-olabel"><a class="dv-oid" href="#1d">1d</a>Dealers nearby — compare prices</div>
+      <x-import component-from-global-scope="IOSDevice" from="./ios-frame.jsx" hint-size="402px,874px">
+        <div style="height:100%;display:flex;flex-direction:column;background:#F6F2EB;padding:76px 20px 0;box-sizing:border-box">
+          <div style="font-size:28px;font-weight:800;font-family:'Sora',sans-serif;color:#23201A">Dealers nearby</div>
+          <div style="font-size:13px;color:#8A8375;margin-top:4px">Prices for a 12.5 kg swap · auto-match picks the fastest</div>
+          <div style="margin-top:16px;display:flex;align-items:center;gap:10px;background:#FFFFFF;border-radius:999px;padding:13px 18px;box-shadow:0 2px 8px rgba(35,32,26,.05)">
+            <svg width="16" height="16" viewBox="0 0 16 16"><circle cx="7" cy="7" r="5.5" stroke="#8A8375" stroke-width="2" fill="none"></circle><path d="M11.5 11.5L15 15" stroke="#8A8375" stroke-width="2" stroke-linecap="round"></path></svg>
+            <span style="font-size:15px;color:#B5AC9C">Search area or dealer</span>
+          </div>
+          <div style="margin-top:16px;display:flex;flex-direction:column;gap:12px">
+            <div style="background:#FFFFFF;border-radius:20px;padding:16px 18px;box-shadow:0 2px 8px rgba(35,32,26,.05);display:flex;align-items:center;gap:14px;border:2px solid #E07A28">
+              <div style="width:46px;height:46px;border-radius:14px;background:#2A5B66;display:flex;align-items:center;justify-content:center;font-family:'Sora',sans-serif;font-weight:700;font-size:15px;color:#FFF">SG</div>
+              <div style="flex:1;display:flex;flex-direction:column;gap:3px">
+                <div style="display:flex;align-items:center;gap:8px"><span style="font-size:16px;font-weight:700;color:#23201A">Al-Salam Gas</span><span style="font-size:10px;font-weight:700;color:#B46220;background:#FBE9D7;border-radius:5px;padding:2px 6px">FASTEST</span></div>
+                <span style="font-size:12.5px;color:#8A8375">0.8 km · 20–30 min · ★ 4.9 (1.2k)</span>
+              </div>
+              <span style="font-family:'Sora',sans-serif;font-weight:700;font-size:17px;color:#23201A">JD 7.50</span>
+            </div>
+            <div style="background:#FFFFFF;border-radius:20px;padding:16px 18px;box-shadow:0 2px 8px rgba(35,32,26,.05);display:flex;align-items:center;gap:14px">
+              <div style="width:46px;height:46px;border-radius:14px;background:#7A5230;display:flex;align-items:center;justify-content:center;font-family:'Sora',sans-serif;font-weight:700;font-size:15px;color:#FFF">PC</div>
+              <div style="flex:1;display:flex;flex-direction:column;gap:3px">
+                <div style="display:flex;align-items:center;gap:8px"><span style="font-size:16px;font-weight:700;color:#23201A">Petra Cylinders</span><span style="font-size:10px;font-weight:700;color:#2A5B66;background:#DDEAEC;border-radius:5px;padding:2px 6px">CHEAPEST</span></div>
+                <span style="font-size:12.5px;color:#8A8375">2.1 km · 30–45 min · ★ 4.7 (860)</span>
+              </div>
+              <span style="font-family:'Sora',sans-serif;font-weight:700;font-size:17px;color:#23201A">JD 7.25</span>
+            </div>
+            <div style="background:#FFFFFF;border-radius:20px;padding:16px 18px;box-shadow:0 2px 8px rgba(35,32,26,.05);display:flex;align-items:center;gap:14px">
+              <div style="width:46px;height:46px;border-radius:14px;background:#54604A;display:flex;align-items:center;justify-content:center;font-family:'Sora',sans-serif;font-weight:700;font-size:15px;color:#FFF">AG</div>
+              <div style="flex:1;display:flex;flex-direction:column;gap:3px">
+                <span style="font-size:16px;font-weight:700;color:#23201A">Amman Gas Co.</span>
+                <span style="font-size:12.5px;color:#8A8375">2.6 km · 35–50 min · ★ 4.8 (2.4k)</span>
+              </div>
+              <span style="font-family:'Sora',sans-serif;font-weight:700;font-size:17px;color:#23201A">JD 7.50</span>
+            </div>
+            <div style="background:#FFFFFF;border-radius:20px;padding:16px 18px;box-shadow:0 2px 8px rgba(35,32,26,.05);display:flex;align-items:center;gap:14px;opacity:.55">
+              <div style="width:46px;height:46px;border-radius:14px;background:#8A8375;display:flex;align-items:center;justify-content:center;font-family:'Sora',sans-serif;font-weight:700;font-size:15px;color:#FFF">JG</div>
+              <div style="flex:1;display:flex;flex-direction:column;gap:3px">
+                <span style="font-size:16px;font-weight:700;color:#23201A">Jerash Gas</span>
+                <span style="font-size:12.5px;color:#8A8375">4.0 km · Offline — opens 4 pm</span>
+              </div>
+              <span style="font-family:'Sora',sans-serif;font-weight:700;font-size:17px;color:#8A8375">JD 7.40</span>
+            </div>
+          </div>
+        </div>
+      </x-import>
+    </div>
+
+    <!-- ═══════════ 1e WALLET ═══════════ -->
+    <div class="dv-opt" id="1e">
+      <div class="dv-olabel"><a class="dv-oid" href="#1e">1e</a>Wallet &amp; payment methods</div>
+      <x-import component-from-global-scope="IOSDevice" from="./ios-frame.jsx" hint-size="402px,874px">
+        <div style="height:100%;display:flex;flex-direction:column;background:#F6F2EB;padding:76px 20px 0;box-sizing:border-box">
+          <div style="font-size:28px;font-weight:800;font-family:'Sora',sans-serif;color:#23201A">Wallet</div>
+          <div style="margin-top:16px;background:linear-gradient(135deg,#2A5B66 0%,#1E4650 100%);border-radius:24px;padding:24px;display:flex;flex-direction:column;gap:4px;box-shadow:0 10px 24px rgba(42,91,102,.3)">
+            <span style="font-size:13px;color:rgba(255,255,255,.65)">GhazGo credit</span>
+            <span style="font-family:'Sora',sans-serif;font-weight:800;font-size:36px;color:#FFF">JD 4.50</span>
+            <div style="display:flex;gap:10px;margin-top:14px">
+              <div style="background:#E07A28;border-radius:999px;padding:10px 22px;font-size:14px;font-weight:700;color:#FFF">Top up</div>
+              <div style="background:rgba(255,255,255,.14);border-radius:999px;padding:10px 22px;font-size:14px;font-weight:600;color:#FFF">History</div>
+            </div>
+          </div>
+          <div style="margin-top:24px;font-size:13px;font-weight:600;color:#8A8375;letter-spacing:.02em;padding:0 4px">PAYMENT METHODS</div>
+          <div style="margin-top:10px;background:#FFFFFF;border-radius:22px;box-shadow:0 2px 8px rgba(35,32,26,.05);display:flex;flex-direction:column;padding:4px 18px">
+            <div style="display:flex;align-items:center;gap:14px;min-height:56px;border-bottom:1px solid rgba(0,0,0,.06)">
+              <div style="width:36px;height:36px;border-radius:10px;background:#EAF2EA;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:#2A7A4B;font-family:'Sora',sans-serif">JD</div>
+              <span style="flex:1;font-size:16px;color:#23201A">Cash on delivery</span>
+              <span style="font-size:10px;font-weight:700;color:#2A7A4B;background:#EAF2EA;border-radius:5px;padding:3px 7px">DEFAULT</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:14px;min-height:56px;border-bottom:1px solid rgba(0,0,0,.06)">
+              <div style="width:36px;height:36px;border-radius:10px;background:#EEE7F7;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:#6A4E9C;font-family:'Sora',sans-serif">CQ</div>
+              <span style="flex:1;font-size:16px;color:#23201A">CliQ instant transfer</span>
+              <svg width="8" height="14" viewBox="0 0 8 14"><path d="M1 1l6 6-6 6" stroke="rgba(60,60,67,.3)" stroke-width="2" fill="none" stroke-linecap="round"></path></svg>
+            </div>
+            <div style="display:flex;align-items:center;gap:14px;min-height:56px;border-bottom:1px solid rgba(0,0,0,.06)">
+              <div style="width:36px;height:36px;border-radius:10px;background:#F3E9E9;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:#9C3B3B;font-family:'Sora',sans-serif">ZC</div>
+              <span style="flex:1;font-size:16px;color:#23201A">Zain Cash wallet</span>
+              <svg width="8" height="14" viewBox="0 0 8 14"><path d="M1 1l6 6-6 6" stroke="rgba(60,60,67,.3)" stroke-width="2" fill="none" stroke-linecap="round"></path></svg>
+            </div>
+            <div style="display:flex;align-items:center;gap:14px;min-height:56px;border-bottom:1px solid rgba(0,0,0,.06)">
+              <div style="width:36px;height:36px;border-radius:10px;background:#E9EEF3;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:#33628C;font-family:'Sora',sans-serif">eF</div>
+              <span style="flex:1;font-size:16px;color:#23201A">eFAWATEERcom</span>
+              <svg width="8" height="14" viewBox="0 0 8 14"><path d="M1 1l6 6-6 6" stroke="rgba(60,60,67,.3)" stroke-width="2" fill="none" stroke-linecap="round"></path></svg>
+            </div>
+            <div style="display:flex;align-items:center;gap:14px;min-height:56px">
+              <div style="width:36px;height:36px;border-radius:10px;background:#F1EADF;display:flex;align-items:center;justify-content:center"><svg width="18" height="14" viewBox="0 0 18 14"><rect x="0.5" y="0.5" width="17" height="13" rx="2.5" stroke="#544E43" fill="none"></rect><path d="M0.5 4.5h17" stroke="#544E43"></path></svg></div>
+              <span style="flex:1;font-size:16px;color:#23201A">Visa ·· 4821</span>
+              <svg width="8" height="14" viewBox="0 0 8 14"><path d="M1 1l6 6-6 6" stroke="rgba(60,60,67,.3)" stroke-width="2" fill="none" stroke-linecap="round"></path></svg>
+            </div>
+          </div>
+          <div style="margin-top:14px;display:flex;align-items:center;justify-content:center;gap:8px;border:1.5px dashed rgba(180,98,32,.5);border-radius:999px;height:50px;font-size:15px;font-weight:600;color:#B46220">+ Add payment method</div>
+        </div>
+      </x-import>
+    </div>
+
+    <!-- ═══════════ 1f ORDERS ═══════════ -->
+    <div class="dv-opt" id="1f">
+      <div class="dv-olabel"><a class="dv-oid" href="#1f">1f</a>Orders — history &amp; one-tap reorder</div>
+      <x-import component-from-global-scope="IOSDevice" from="./ios-frame.jsx" hint-size="402px,874px">
+        <div style="height:100%;display:flex;flex-direction:column;background:#F6F2EB;padding:76px 20px 0;box-sizing:border-box">
+          <div style="font-size:28px;font-weight:800;font-family:'Sora',sans-serif;color:#23201A">Orders</div>
+          <div style="margin-top:14px;background:#E9E2D3;border-radius:999px;padding:4px;display:flex">
+            <div style="flex:1;background:#FFFFFF;border-radius:999px;padding:9px 0;text-align:center;font-size:14px;font-weight:700;color:#23201A;box-shadow:0 1px 4px rgba(0,0,0,.08)">Active</div>
+            <div style="flex:1;padding:9px 0;text-align:center;font-size:14px;font-weight:600;color:#8A8375">Past</div>
+          </div>
+          <a href="#1c" style="text-decoration:none;margin-top:16px;background:#23201A;border-radius:22px;padding:18px 20px;display:flex;align-items:center;gap:14px;box-shadow:0 6px 18px rgba(35,32,26,.25)">
+            <div style="width:44px;height:44px;border-radius:50%;background:#E07A28;display:flex;align-items:center;justify-content:center;animation:ggPulse 2.2s infinite">
+              <svg width="20" height="15" viewBox="0 0 22 16"><rect x="1" y="4" width="12" height="9" rx="1.5" fill="#FFF"></rect><path d="M13 7h4l3 3v3h-7z" fill="#FFF"></path></svg>
+            </div>
+            <div style="flex:1;display:flex;flex-direction:column;gap:2px">
+              <span style="font-size:15px;font-weight:700;color:#FFF">On the way · 12 min</span>
+              <span style="font-size:12.5px;color:rgba(255,255,255,.6)">1 × 12.5 kg swap · Abu Khaled · JD 8.25</span>
+            </div>
+            <span style="font-size:13px;font-weight:700;color:#F2A868">Track</span>
+          </a>
+          <div style="margin-top:24px;font-size:13px;font-weight:600;color:#8A8375;letter-spacing:.02em;padding:0 4px">EARLIER</div>
+          <div style="margin-top:10px;display:flex;flex-direction:column;gap:10px">
+            <div style="background:#FFFFFF;border-radius:20px;padding:16px 18px;box-shadow:0 2px 8px rgba(35,32,26,.05);display:flex;align-items:center;gap:14px">
+              <div style="flex:1;display:flex;flex-direction:column;gap:3px">
+                <span style="font-size:15px;font-weight:700;color:#23201A">1 × 12.5 kg swap</span>
+                <span style="font-size:12.5px;color:#8A8375">Jun 21 · Al-Salam Gas · Cash · JD 8.25</span>
+              </div>
+              <div style="border:1.5px solid #E07A28;border-radius:999px;padding:8px 18px;font-size:13px;font-weight:700;color:#B46220">Reorder</div>
+            </div>
+            <div style="background:#FFFFFF;border-radius:20px;padding:16px 18px;box-shadow:0 2px 8px rgba(35,32,26,.05);display:flex;align-items:center;gap:14px">
+              <div style="flex:1;display:flex;flex-direction:column;gap:3px">
+                <span style="font-size:15px;font-weight:700;color:#23201A">2 × 12.5 kg swap</span>
+                <span style="font-size:12.5px;color:#8A8375">May 30 · Petra Cylinders · CliQ · JD 15.75</span>
+              </div>
+              <div style="border:1.5px solid #E07A28;border-radius:999px;padding:8px 18px;font-size:13px;font-weight:700;color:#B46220">Reorder</div>
+            </div>
+            <div style="background:#FFFFFF;border-radius:20px;padding:16px 18px;box-shadow:0 2px 8px rgba(35,32,26,.05);display:flex;align-items:center;gap:14px">
+              <div style="flex:1;display:flex;flex-direction:column;gap:3px">
+                <span style="font-size:15px;font-weight:700;color:#23201A">1 × 12.5 kg swap · urgent</span>
+                <span style="font-size:12.5px;color:#8A8375">May 9 · Amman Gas Co. · Zain Cash · JD 9.25</span>
+              </div>
+              <div style="border:1.5px solid #E07A28;border-radius:999px;padding:8px 18px;font-size:13px;font-weight:700;color:#B46220">Reorder</div>
+            </div>
+          </div>
+        </div>
+      </x-import>
+    </div>
+  </div>
+
+  <div style="font:600 12px system-ui,sans-serif;color:#544E43;margin:0 0 14px;text-transform:uppercase;letter-spacing:.08em">Dealer app (dark)</div>
+  <div class="dv-opts">
+
+    <!-- ═══════════ 1g DEALER QUEUE ═══════════ -->
+    <div class="dv-opt" id="1g">
+      <div class="dv-olabel"><a class="dv-oid" href="#1g">1g</a>Dealer — order queue &amp; incoming request</div>
+      <x-import component-from-global-scope="IOSDevice" from="./ios-frame.jsx" dark="{{ true }}" hint-size="402px,874px">
+        <div style="height:100%;display:flex;flex-direction:column;background:#191511;padding:76px 20px 0;box-sizing:border-box">
+          <div style="display:flex;align-items:center;justify-content:space-between">
+            <div style="display:flex;flex-direction:column;gap:2px">
+              <span style="font-size:13px;color:#9B9182">Al-Salam Gas</span>
+              <span style="font-size:24px;font-weight:800;font-family:'Sora',sans-serif;color:#F4EFE6">You're online</span>
+            </div>
+            <div style="width:52px;height:31px;border-radius:999px;background:#2A7A4B;position:relative">
+              <div style="position:absolute;top:2.5px;right:3px;width:26px;height:26px;border-radius:50%;background:#FFF;box-shadow:0 1px 3px rgba(0,0,0,.3)"></div>
+            </div>
+          </div>
+          <div style="margin-top:16px;background:#221E18;border-radius:20px;padding:16px 20px;display:flex">
+            <div style="flex:1;display:flex;flex-direction:column;gap:2px">
+              <span style="font-size:12px;color:#9B9182">Today</span>
+              <span style="font-family:'Sora',sans-serif;font-weight:700;font-size:22px;color:#F4EFE6">JD 86.25</span>
+            </div>
+            <div style="width:1px;background:rgba(255,255,255,.08)"></div>
+            <div style="flex:1;display:flex;flex-direction:column;gap:2px;padding-left:20px">
+              <span style="font-size:12px;color:#9B9182">Orders</span>
+              <span style="font-family:'Sora',sans-serif;font-weight:700;font-size:22px;color:#F4EFE6">14</span>
+            </div>
+            <div style="width:1px;background:rgba(255,255,255,.08)"></div>
+            <div style="flex:1;display:flex;flex-direction:column;gap:2px;padding-left:20px">
+              <span style="font-size:12px;color:#9B9182">Rating</span>
+              <span style="font-family:'Sora',sans-serif;font-weight:700;font-size:22px;color:#F4EFE6">4.9</span>
+            </div>
+          </div>
+
+          <sc-if value="{{ incomingRequest }}" hint-placeholder-val="{{ true }}">
+            <div style="margin-top:16px;background:#241B10;border:2px solid #E07A28;border-radius:24px;padding:20px;display:flex;flex-direction:column;gap:12px;animation:ggPulse 2.2s infinite">
+              <div style="display:flex;align-items:center;justify-content:space-between">
+                <span style="font-size:12px;font-weight:800;letter-spacing:.08em;color:#F2A868">NEW REQUEST · 0.8 KM</span>
+                <span style="font-family:'Sora',sans-serif;font-weight:700;font-size:15px;color:#F2A868">0:12</span>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:3px">
+                <span style="font-size:18px;font-weight:700;color:#F4EFE6">Bldg 14, Zahran St — Abdoun</span>
+                <span style="font-size:13.5px;color:#9B9182">1 × 12.5 kg swap · Rana S. · ★ 4.8</span>
+              </div>
+              <div style="display:flex;align-items:baseline;gap:6px">
+                <span style="font-family:'Sora',sans-serif;font-weight:800;font-size:26px;color:#F4EFE6">JD 8.25</span>
+                <span style="font-size:13px;color:#9B9182">cash on delivery</span>
+              </div>
+              <div style="display:flex;gap:10px;margin-top:2px">
+                <div style="flex:1;background:rgba(255,255,255,.08);border-radius:999px;height:50px;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:600;color:#9B9182">Decline</div>
+                <div style="flex:2;background:#E07A28;border-radius:999px;height:50px;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:800;color:#FFF">Accept</div>
+              </div>
+            </div>
+          </sc-if>
+
+          <div style="margin-top:24px;font-size:12px;font-weight:700;color:#9B9182;letter-spacing:.08em;padding:0 4px">IN PROGRESS · 2</div>
+          <div style="margin-top:10px;display:flex;flex-direction:column;gap:10px">
+            <a href="#1h" style="text-decoration:none;background:#221E18;border-radius:20px;padding:16px 18px;display:flex;align-items:center;gap:14px">
+              <div style="width:42px;height:42px;border-radius:50%;background:#2A5B66;display:flex;align-items:center;justify-content:center;font-family:'Sora',sans-serif;font-weight:700;font-size:14px;color:#FFF">RS</div>
+              <div style="flex:1;display:flex;flex-direction:column;gap:2px">
+                <span style="font-size:15px;font-weight:700;color:#F4EFE6">#2841 · Rana S. — Abdoun</span>
+                <span style="font-size:12.5px;color:#9B9182">1 × swap · JD 8.25 cash</span>
+              </div>
+              <span style="font-size:11px;font-weight:700;color:#F2A868;background:rgba(224,122,40,.15);border-radius:6px;padding:4px 8px">ON THE WAY</span>
+            </a>
+            <div style="background:#221E18;border-radius:20px;padding:16px 18px;display:flex;align-items:center;gap:14px">
+              <div style="width:42px;height:42px;border-radius:50%;background:#54604A;display:flex;align-items:center;justify-content:center;font-family:'Sora',sans-serif;font-weight:700;font-size:14px;color:#FFF">MH</div>
+              <div style="flex:1;display:flex;flex-direction:column;gap:2px">
+                <span style="font-size:15px;font-weight:700;color:#F4EFE6">#2842 · Mohammad H. — Sweifieh</span>
+                <span style="font-size:12.5px;color:#9B9182">2 × swap · JD 15.75 CliQ</span>
+              </div>
+              <span style="font-size:11px;font-weight:700;color:#9B9182;background:rgba(255,255,255,.07);border-radius:6px;padding:4px 8px">QUEUED</span>
+            </div>
+          </div>
+        </div>
+      </x-import>
+    </div>
+
+    <!-- ═══════════ 1h DEALER DELIVERY ═══════════ -->
+    <div class="dv-opt" id="1h">
+      <div class="dv-olabel"><a class="dv-oid" href="#1h">1h</a>Dealer — active delivery</div>
+      <x-import component-from-global-scope="IOSDevice" from="./ios-frame.jsx" dark="{{ true }}" hint-size="402px,874px">
+        <div style="height:100%;position:relative;background:#211D17;overflow:hidden">
+          <div style="position:absolute;left:-40px;right:-40px;top:140px;height:14px;background:#2C271F;transform:rotate(-8deg)"></div>
+          <div style="position:absolute;left:-40px;right:-40px;top:310px;height:22px;background:#2C271F;transform:rotate(4deg)"></div>
+          <div style="position:absolute;top:-60px;bottom:200px;left:120px;width:16px;background:#2C271F;transform:rotate(10deg)"></div>
+          <div style="position:absolute;top:-60px;bottom:100px;left:300px;width:12px;background:#2C271F;transform:rotate(-6deg)"></div>
+          <div style="position:absolute;left:160px;top:170px;width:90px;height:70px;background:#282218;border-radius:8px;transform:rotate(-8deg)"></div>
+          <div style="position:absolute;left:40px;top:340px;width:70px;height:90px;background:#282218;border-radius:8px;transform:rotate(4deg)"></div>
+          <svg width="402" height="560" viewBox="0 0 402 560" style="position:absolute;top:0;left:0">
+            <path d="M 90 150 C 160 200, 150 280, 220 330 S 310 420, 300 470" stroke="#E07A28" stroke-width="5" fill="none" stroke-linecap="round" stroke-dasharray="1 10"></path>
+          </svg>
+          <div style="position:absolute;left:66px;top:126px;width:48px;height:48px;border-radius:50%;background:#E07A28;border:4px solid #191511;box-shadow:0 4px 12px rgba(0,0,0,.4);display:flex;align-items:center;justify-content:center;animation:ggPulse 2.2s infinite">
+            <svg width="22" height="16" viewBox="0 0 22 16"><rect x="1" y="4" width="12" height="9" rx="1.5" fill="#FFF"></rect><path d="M13 7h4l3 3v3h-7z" fill="#FFF"></path><circle cx="5" cy="13.5" r="2.2" fill="#E07A28" stroke="#FFF" stroke-width="1.5"></circle><circle cx="16.5" cy="13.5" r="2.2" fill="#E07A28" stroke="#FFF" stroke-width="1.5"></circle></svg>
+          </div>
+          <div style="position:absolute;left:282px;top:452px;width:36px;height:36px;border-radius:50%;background:#F4EFE6;border:4px solid #191511;display:flex;align-items:center;justify-content:center">
+            <div style="width:10px;height:10px;border-radius:50%;background:#23201A"></div>
+          </div>
+          <div style="position:absolute;top:74px;left:50%;transform:translateX(-50%);background:#F4EFE6;color:#23201A;border-radius:999px;padding:10px 20px;font-size:14px;font-weight:700;box-shadow:0 6px 16px rgba(0,0,0,.4);white-space:nowrap">Order #2841 · <span style="color:#B46220">8 min to drop-off</span></div>
+
+          <div style="position:absolute;left:0;right:0;bottom:0;background:#221E18;border-radius:28px 28px 0 0;box-shadow:0 -8px 30px rgba(0,0,0,.5);padding:10px 22px 44px;display:flex;flex-direction:column">
+            <div style="width:40px;height:5px;border-radius:99px;background:rgba(255,255,255,.2);align-self:center"></div>
+            <div style="display:flex;align-items:center;gap:14px;margin-top:16px">
+              <div style="width:52px;height:52px;border-radius:50%;background:#2A5B66;display:flex;align-items:center;justify-content:center;font-family:'Sora',sans-serif;font-weight:700;font-size:17px;color:#FFF">RS</div>
+              <div style="flex:1;display:flex;flex-direction:column;gap:2px">
+                <span style="font-size:17px;font-weight:700;color:#F4EFE6">Rana S.</span>
+                <span style="font-size:13px;color:#9B9182">Bldg 14, Zahran St, Abdoun · Floor 3</span>
+              </div>
+              <div style="width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center">
+                <svg width="18" height="18" viewBox="0 0 18 18"><path d="M4 2h3l1.5 4L6 8c1 2 3 4 5 5l2-2.5 4 1.5v3c0 1-1 2-2 2C7.5 16.5 1.5 10.5 1 4c0-1 1-2 2-2z" fill="#F4EFE6" transform="scale(0.9)"></path></svg>
+              </div>
+            </div>
+            <div style="margin-top:14px;background:rgba(255,255,255,.05);border-radius:14px;padding:12px 16px;display:flex;justify-content:space-between;font-size:14px">
+              <span style="color:#9B9182">1 × 12.5 kg swap</span>
+              <span style="color:#F4EFE6;font-weight:700;font-family:'Sora',sans-serif">Collect JD 8.25 cash</span>
+            </div>
+            <div style="display:flex;gap:10px;margin-top:14px">
+              <div style="flex:1;background:#E07A28;border-radius:999px;height:52px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:16px;font-weight:800;color:#FFF">
+                <svg width="16" height="16" viewBox="0 0 16 16"><path d="M8 1l7 7-7 7-2-2 3.5-3.5H1v-3h8.5L6 3z" fill="#FFF"></path></svg>
+                Navigate
+              </div>
+            </div>
+            <div style="margin-top:12px;background:rgba(255,255,255,.06);border-radius:999px;height:56px;position:relative;display:flex;align-items:center;justify-content:center">
+              <span style="font-size:14px;font-weight:600;color:#9B9182">Slide to mark delivered</span>
+              <div style="position:absolute;left:4px;top:4px;width:48px;height:48px;border-radius:50%;background:#2A7A4B;display:flex;align-items:center;justify-content:center">
+                <svg width="14" height="12" viewBox="0 0 14 12"><path d="M1 6l4 4L13 2" stroke="#FFF" stroke-width="2.5" fill="none" stroke-linecap="round"></path></svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </x-import>
+    </div>
+  </div>
+
+  <p class="dv-next">Try next: "show the Arabic RTL version of <a class="dv-oid" href="#1b">1b</a>" · "add an order-confirmation sheet between <a class="dv-oid" href="#1b">1b</a> and <a class="dv-oid" href="#1c">1c</a>" · "make this a clickable prototype"</p>
+</section>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{
+  &quot;showKeyboard&quot;: {&quot;editor&quot;: &quot;boolean&quot;, &quot;default&quot;: false, &quot;tsType&quot;: &quot;boolean&quot;, &quot;section&quot;: &quot;Customer app&quot;, &quot;label&quot;: &quot;Show keyboard on login (1a)&quot;},
+  &quot;incomingRequest&quot;: {&quot;editor&quot;: &quot;boolean&quot;, &quot;default&quot;: true, &quot;tsType&quot;: &quot;boolean&quot;, &quot;section&quot;: &quot;Dealer app&quot;, &quot;label&quot;: &quot;Show incoming request (1g)&quot;}
+}">
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      showKeyboard: this.props.showKeyboard ?? false,
+      incomingRequest: this.props.incomingRequest ?? true,
+    };
+  }
+}
+</script>
+</body>
+</html>

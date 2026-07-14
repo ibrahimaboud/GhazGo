@@ -1,0 +1,22 @@
+// Design tokens from design_handoff_ghazgo/README.md
+export const colors = {
+  flameAmber: '#E07A28',
+  amberPressed: '#CF6C1F',
+  amberTint: '#FBE9D7',
+  amberText: '#B46220',
+  amberLight: '#F2A868',
+  deepTeal: '#2A5B66',
+  tealGradientEnd: '#1E4650',
+  successGreen: '#2A7A4B',
+  ink: '#23201A',
+  muted: '#8A8375',
+  warmPaper: '#F6F2EB',
+  cardWhite: '#FFFFFF',
+  divider: 'rgba(0,0,0,0.07)',
+  dealerBg: '#191511',
+  dealerCard: '#221E18',
+  dealerText: '#F4EFE6',
+  dealerMuted: '#9B9182',
+  mapBaseLight: '#EAE4D6',
+  mapBaseDark: '#211D17',
+} as const;
